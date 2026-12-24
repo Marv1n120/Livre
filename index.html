@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Fixum</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://oguqbnggfoddmdeeyiym.supabase.co; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Fixum">
+<meta name="theme-color" content="#f5f5f4" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#111211" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Schibsted Grotesk";src:url(fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f4,#111211);--card:light-dark(#fff,#1b1c1b);--ink:light-dark(#1a1c1b,#ececea);--mut:light-dark(#666b68,#9a9f9c);--line:light-dark(#e9e9e7,#2a2c2a);--soft:light-dark(#efefed,#262826);--em:light-dark(#1f6b4f,#6fc3a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px;font-weight:400}
+h1,h2,p{margin:0}h1{font-size:20px;line-height:1.2;font-weight:700}h2{font-size:14px;font-weight:600}
+main{max-width:600px;margin:0 auto;padding:12px 16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
+.link{background:none;border:0;color:var(--em);font-weight:600;font-size:14px;min-height:44px;padding:0;white-space:nowrap}
+.card{background:var(--card);border-radius:12px;padding:4px 14px;margin-bottom:12px}.card.p{padding:14px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:40px}.hd.s{min-height:32px;padding:0 14px;color:var(--mut);font-size:14px}.hd.s h2{font-weight:500}
+.num{font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.02em;white-space:nowrap}.num.k{font-size:24px}
+.split{display:flex;height:6px;border-radius:3px;background:var(--soft);overflow:hidden;margin:12px 0 8px}.split i{display:block;background:var(--em)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.mut{color:var(--mut)}.sm{font-size:14px}
+button,select,input,.file{font:inherit;color:inherit}button{cursor:pointer}
+.li{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:6px 0;min-height:44px}
+.li.c{grid-template-columns:minmax(0,1fr) auto}.card>.li:first-child{border-top:0}
+.li .d{font-size:14px;color:var(--mut);white-space:nowrap}.li b{font-weight:500;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.li .a{white-space:nowrap;text-align:right}.li small{font-size:13px;color:var(--mut)}
+.in{color:var(--em)}.seg{display:flex;background:var(--soft);border-radius:9px;padding:3px;margin:10px 0}.seg button{flex:1;border:0;background:none;border-radius:7px;min-height:40px;font-weight:500}.seg [aria-pressed=true]{background:var(--card);font-weight:600}.err{border-left:0;background:var(--soft);border-radius:9px;padding:10px 12px;margin-top:12px;font-size:14px}.w{width:100%}h3{font-size:15px;margin:16px 0 4px}.gh{color:var(--mut);font-weight:500;font-size:13px;padding:10px 0 2px;border-top:1px solid var(--line)}.gh:first-child{border:0}.gh+.li{border-top:0}
+.m{display:grid;grid-template-columns:minmax(0,1fr) 72px 84px;gap:10px;align-items:center;width:100%;background:none;border:0;border-top:1px solid var(--line);min-height:44px;padding:4px 0;text-align:left}.m:first-child{border-top:0}.m span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.m i{height:4px;border-radius:2px;background:var(--em);display:block;min-width:2px}.m em{font-style:normal;text-align:right;white-space:nowrap}
+.btn,.file{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:9px;border:0;background:var(--em);color:var(--card);font-weight:600}.btn.g{background:var(--soft);color:var(--ink)}.bs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.file input{position:absolute;opacity:0;width:1px;height:1px}.file:focus-within,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--em);outline-offset:1px}
+input:not([type=file]),select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:9px;background:var(--card);padding:6px 12px;font-size:16px}
+label{display:block;font-weight:500;font-size:14px;margin-top:12px}label input,label select{margin-top:4px;font-weight:400}
+nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;max-width:150px;background:none;border:0;min-height:50px;font-size:13px;font-weight:500;color:var(--mut);padding:2px}nav svg{display:block;margin:0 auto 1px}nav [aria-current]{color:var(--em);font-weight:600}
+svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mon{display:flex;align-items:center}.mon button{width:44px;height:44px;border:0;background:none;display:grid;place-items:center}.mon button:disabled{opacity:.25}.mon b{font-weight:600}
+dialog{border:0;border-radius:14px 14px 0 0;background:var(--card);color:var(--ink);width:min(100%,480px);max-width:none;margin:auto auto 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:85vh;overflow:auto}dialog::backdrop{background:#0007}
+@media(min-width:600px){dialog{margin:auto;border-radius:14px}}
+ol{padding-left:20px;margin:6px 0 0}li{margin:4px 0}.note{background:var(--soft);border-radius:9px;padding:10px 12px;margin-top:12px;font-size:14px}
+#msg:empty{display:none}#msg{padding:10px 16px;background:var(--soft);font-size:14px;text-align:center}
+</style></head><body>
+<div id="msg" role="status"></div><main id="app"></main>
+<nav id="nav" aria-label="Bereiche"></nav><dialog id="dlg" aria-label="Details"></dialog>
+<script src="config.js"></script><script src="vendor/supabase.js"></script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const nf=(n,d=2)=>n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d}).replace('-','−')+' €';
+const DAY=864e5,mid=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate(),12);
+const addM=(d,n,day=d.getDate())=>{const x=new Date(d.getFullYear(),d.getMonth()+n,1,12);x.setDate(Math.min(day,new Date(x.getFullYear(),x.getMonth()+1,0).getDate()));return x};
+const dt=(d,o={day:'numeric',month:'long'})=>d.toLocaleDateString('de-DE',o),ym=d=>d.getFullYear()*12+d.getMonth();
+/* Kategorien: erste passende Regel gewinnt */
+const CAT=[['Wohnen',/\bmiete|vermiet|hausverwaltung|nebenkosten|wohnbau|wohnungs/i],['Rundfunk',/rundfunk|beitragsservice/i],['Strom und Wasser',/stadtwerke|strom|e\.?on\b|vattenfall|enbw|\bewe\b|\brwe\b|gaswerk|abwasser/i],['Internet und Handy',/telekom|vodafone|telefonica|\bo2\b|1&1|congstar|freenet|klarmobil|drillisch/i],
+['Versicherung',/versicher|allianz|huk|\baxa|ergo\b|r\+v|generali|devk|krankenkasse|haftpflicht/i],['Kredit',/kredit|darlehen|ratenzahl|santander|leasing/i],['Sparen',/spar(plan|en|vertrag)|bauspar|trade republic|scalable|depot|union investment/i],
+['Fitness',/fitness|fitwerk|mcfit|\brsg\b|urban sports|studio\b|sportverein/i],['Abos',/netflix|spotify|disney|youtube|dazn|wow\b|sky\b|icloud|apple\.com|itunes|prime|audible|adobe|microsoft|google|playstation|nintendo|xbox|openai|anthropic/i],
+['Lebensmittel',/rewe|edeka|aldi|lidl|penny|netto|kaufland|\bk\+k\b|combi\b|supermarkt|baeck|bäck/i],['Drogerie',/\bdm\b|rossmann|müller drog|apotheke/i],['Auto und Bahn',/shell|\baral|\besso|\bjet\b|tankst|\btotal|\bstar\b|deutsche bahn|db vertrieb|parken|\badac|kfz|deutschlandticket/i],
+['Essen gehen',/restaurant|pizz|burger|mcdonald|kfc|lieferando|cafe|café|döner|doener|wolt|imbiss/i],['Bargeld',/geldautomat|bargeld|auszahlung|\bga nr/i],['Einkaufen',/amazon|zalando|h&m|zara|ikea|mediamarkt|saturn|ebay|vinted|otto\b|paypal|klarna/i]];
+const NOFIX=['Lebensmittel','Drogerie','Essen gehen','Bargeld'],NAMES=[...CAT.map(c=>c[0]),'Sonstiges'];
+const PER={1:'monatlich',3:'alle 3 Monate',6:'halbjährlich',12:'jährlich'};
+const CFG=window.FIXUM_CONFIG||{},CL={st:'off',uid:'',email:'',msg:'',err:'',mode:'in',step:'',busy:0,again:0,ok:0};
+const leerSet=()=>({cat:{},hide:{},own:[],bals:{}});
+/* D ist der gespeicherte Stand: m = Umsätze je Monat, set = eigene Zuordnungen, eigene Kosten, Kontostände */
+let D={m:{},set:leerSet()},P=D.set,TX=[],BAL=null,DEMO=false,NOW=mid(new Date()),FIX=[],INC=[],S={tab:'start',m:0,q:'',fc:''};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const has=()=>Object.keys(D.m).length>0||D.set.own.length>0;
+const key=n=>n.toLowerCase().replace(/\b(gmbh|ag|se|kg|co|mbh|ohg|ev|sagt danke|de|eu)\b/g,' ').replace(/[^a-zäöüß&+]+/g,' ').trim()||'ohne namen';
+const guess=t=>t.a>0?'Einnahmen':(CAT.find(c=>c[1].test(t.n))||CAT.find(c=>c[1].test(t.p))||['Sonstiges'])[0];
+const catOf=t=>P.cat[t.k]||t.c;
+const med=a=>[...a].sort((x,y)=>x-y)[a.length>>1];
+const period=g=>g>=25&&g<=36?1:g>=80&&g<=101?3:g>=170&&g<=196?6:g>=345&&g<=385?12:0;
+/* Regelmäßige Zahlung? Abstände müssen passen, Beträge dürfen nur langsam wandern */
+function regular(l,known){
+  if(l.length<2)return 0;const g=l.slice(1).map((t,i)=>Math.round((t.d-l[i].d)/DAY)),p=period(med(g));if(!p)return 0;
+  if(g.filter(x=>period(x)===p).length<g.length*.8)return 0;
+  const j=l.slice(1).map((t,i)=>Math.abs(t.a/l[i].a-1));if(j.filter(x=>x>.3).length>g.length*.2)return 0;
+  if(l.length===2&&!known&&j[0]>.001)return 0;return p}
+function detect(sign){
+  const by={},out=[];for(const t of TX)if(Math.sign(t.a)===sign)(by[t.k]??=[]).push(t);
+  for(const k in by){const l=by[k],c=catOf(l[0]);if(sign<0&&NOFIX.includes(c))continue;
+    const known=!['Einkaufen','Sonstiges'].includes(c);let sets=[l];
+    if(!regular(l,known)){sets=[];for(const t of l){const s=sets.find(s=>Math.abs(t.a/s.at(-1).a-1)<=.2);s?s.push(t):sets.push([t])}}
+    sets.forEach((s,i)=>{const p=regular(s,known);if(!p)return;const z=s.at(-1),day=med(s.map(t=>t.d.getDate()));
+      if((NOW-z.d)/DAY>p*30.5+20)return;
+      let n=addM(z.d,p,Math.abs(day-z.d.getDate())<5?day:undefined);if(n<NOW)n=NOW;
+      const o=[...s].reverse().find(t=>Math.abs(t.a-z.a)>.009);
+      out.push({id:k+'|'+i,k,n:z.n,a:Math.abs(z.a),p,next:n,c,l:s,old:o&&Math.abs(o.a)<Math.abs(z.a)?Math.abs(o.a):0,since:o&&s.find(t=>t.d>o.d)?.d})})}
+  return out}
+function calc(){
+  INC=detect(1);FIX=detect(-1).filter(f=>!P.hide[f.id]);
+  for(const o of P.own){let n=addM(NOW,0,o.day);if(n<NOW)n=addM(n,1,o.day);FIX.push({id:o.id,k:o.id,n:o.n,a:o.a,p:o.p,next:n,c:P.cat[o.id]||o.c,l:[],own:1,src:o})}
+  FIX.sort((x,y)=>x.next-y.next)}
+const perM=f=>f.a/f.p,sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+/* Beispieldaten: 13 Monate, immer passend zum heutigen Datum */
+function demo(){
+  let r=7;const R=()=>(r=(r*16807)%2147483647)/2147483647,t=[],st=addM(NOW,-13,1);
+  const add=(d,n,a,p='')=>{if(d<=NOW&&d>=st)t.push({d,n,a:Math.round(a*100)/100,p})};
+  for(let m=-13;m<=0;m++){const D=x=>addM(NOW,m,x);
+    add(D(15),'Beispiel Arbeit GmbH',2460,'Lohn und Gehalt');add(D(1),'Hausverwaltung Lindner',-690,'Miete und Nebenkosten');add(D(3),'Stadtwerke',-64,'Strom Abschlag');add(D(5),'congstar',-20,'Mobilfunk');add(D(8),'Telekom Deutschland GmbH',-44.95,'Festnetz und Internet');
+    add(D(10),'FitWerk Studio',m>-3?-34.9:-29.9,'Mitgliedsbeitrag');add(D(12),'Kfz-Versicherung Nord',-58.3,'Beitrag');add(D(15),'Spotify',-10.99);add(D(19),'Netflix',-13.99);add(D(22),'Apple iCloud',-2.99);add(D(28),'Sparplan Tagesgeld',-150);
+    if((m+15)%3===0)add(D(16),'Rundfunk ARD ZDF DRadio',-55.08,'Rundfunkbeitrag');if(m===-12||m===0)add(D(2),'Haftpflicht Versicherung',-59.9,'Jahresbeitrag');
+    for(let i=0;i<9;i++)add(D(1+Math.floor(R()*28)),['REWE','ALDI Nord','Lidl','EDEKA'][Math.floor(R()*4)],-(12+R()*42));
+    for(let i=0;i<3;i++)add(D(1+Math.floor(R()*28)),['Pizzeria Roma','Lieferando','Burger Haus'][Math.floor(R()*3)],-(9+R()*24));
+    for(let i=0;i<2;i++){add(D(1+Math.floor(R()*28)),'Shell Tankstelle',-(38+R()*28));add(D(1+Math.floor(R()*28)),['Amazon','Zalando','IKEA'][Math.floor(R()*3)],-(14+R()*70))}
+    add(D(1+Math.floor(R()*28)),'dm Drogeriemarkt',-(8+R()*20))}
+  P=leerSet();load(t,1873.42,true)}
+function show(){ /* gespeicherten Stand anzeigen */
+  P=D.set;const t=Object.values(D.m).flat().map(x=>({d:pd(x.d),n:x.n,a:x.a,p:x.p||''})),b=Object.values(P.bals);
+  NOW=mid(new Date());if(t.length){const last=t.reduce((m,x)=>x.d>m?x.d:m,t[0].d);if((NOW-last)/DAY>20)NOW=last}
+  const m=S.m,q=S.q,fc=S.fc;load(t,b.length?b.reduce((s,x)=>s+x.b,0):null,false);S.m=m;S.q=q;S.fc=fc}
+/* Zwei Listen zusammenführen, ohne Buchungen doppelt zu zählen */
+const tk=x=>JSON.stringify([x.d,x.a,x.n,x.p||'']);
+function merge(a,b){const c={};for(const x of a)c[tk(x)]=(c[tk(x)]||0)+1;const out=[...a];for(const x of b){const k=tk(x);if(c[k]>0)c[k]--;else out.push(x)}return out.sort((x,y)=>tk(x)<tk(y)?-1:1)}
+function load(t,bal,isDemo){TX=t.sort((a,b)=>a.d-b.d);for(const x of TX){x.k=key(x.n);x.c=guess(x)}BAL=bal;DEMO=isDemo;S.m=0;S.q=S.fc='';calc()}
+/* CSV der Bank */
+const num=s=>{s=String(s).replace(/[^\d,.\-+]/g,'');if(!s)return NaN;if(s.includes(','))s=s.lastIndexOf(',')>s.lastIndexOf('.')?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');return parseFloat(s)};
+const pd=s=>{let m=/(\d{1,2})\.(\d{1,2})\.(\d{2,4})/.exec(s);if(m)return new Date(+m[3]<100?2000+ +m[3]:+m[3],m[2]-1,+m[1],12);m=/(\d{4})-(\d\d)-(\d\d)/.exec(s);return m?new Date(+m[1],m[2]-1,+m[3],12):null};
+function csv(txt){
+  const sep=(txt.match(/;/g)||[]).length>=(txt.match(/,/g)||[]).length/2?';':',',rows=[];let c='',row=[],q=false;txt=txt.replace(/^\uFEFF/,'');
+  for(let i=0;i<=txt.length;i++){const ch=txt[i];if(q){if(ch==='"'){if(txt[i+1]==='"'){c+='"';i++}else q=false}else if(ch!==undefined)c+=ch}else if(ch==='"')q=true;else if(ch===sep){row.push(c);c=''}else if(ch==='\n'||ch===undefined){row.push(c.replace(/\r$/,''));rows.push(row);row=[];c=''}else c+=ch}
+  const h=rows.findIndex(r=>r.some(x=>/^betrag/i.test(x.trim()))&&r.some(x=>/buchung|datum|valuta/i.test(x)));if(h<0)return null;
+  const H=rows[h].map(x=>x.trim().toLowerCase()),col=(...a)=>{for(const p of a){const i=H.findIndex(x=>p.test(x));if(i>=0)return i}return-1};
+  const D=col(/^buchungstag/,/^buchungsdatum/,/^datum/,/valuta/),N=col(/^name zahlungsbeteiligter/,/beg.*zahlungspfl/,/auftraggeber.*empf|empf.*auftraggeber/,/^empf/,/^name/),P=col(/verwendungszweck/),A=col(/^betrag/),B=col(/^saldo/),K=col(/^iban auftragskonto/,/^auftragskonto/),T=col(/^buchungstext/),out=[],bal={},bd={};
+  const body=rows.slice(h+1).filter(r=>r.length>A),newest=body.length&&pd(body[0][D])>=pd(body.at(-1)[D]);
+  for(const r of newest?body:[...body].reverse()){const d=pd(r[D]),a=num(r[A]);if(!d||!a)continue;let p=(r[P]||'').trim(),n=(r[N]||'').trim()||(r[T]||'').trim()||p.slice(0,40)||'Ohne Namen';
+    const m=/paypal/i.test(n)&&/einkauf bei\s+(.{2,40}?)(?:\s{2,}|,|\/|$)/i.exec(p);if(m)n=m[1].trim()+' (PayPal)';
+    const k=r[K]||'';if(B>=0&&!(k in bal)){const b=num(r[B]);if(!isNaN(b)){bal[k]=b;bd[k]=d}}out.push({d,n,a,p})}
+  return out.length?{t:out,bals:Object.fromEntries(Object.keys(bal).map(k=>['k'+k.replace(/\s/g,'').slice(-4),{b:bal[k],d:iso(bd[k])}]))}:null}
+async function read(f){const buf=await f.arrayBuffer();let s;try{s=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch{s=new TextDecoder('windows-1252').decode(buf)}
+  const r=csv(s);if(!r)return say('In dieser Datei habe ich keine Umsätze gefunden. Bitte wähle den CSV-Export deiner Bank.');
+  const by={},n0=Object.values(D.m).flat().length;for(const x of r.t){const d=iso(x.d),t={d,n:x.n,a:x.a};if(x.p)t.p=x.p;(by[d.slice(0,7)]??=[]).push(t)}
+  for(const m in by)D.m[m]=merge(D.m[m]||[],by[m]);
+  for(const k in r.bals)if(!D.set.bals[k]||r.bals[k].d>=D.set.bals[k].d)D.set.bals[k]=r.bals[k];
+  S.m=0;S.q=S.fc='';show();save();go('start');const n=Object.values(D.m).flat().length-n0;say(n?`${n} neue Umsätze geladen, ${FIX.length} regelmäßige Kosten erkannt.`:'Keine neuen Umsätze in dieser Datei.')}
+let mt;function say(s){$('msg').textContent=s;clearTimeout(mt);mt=setTimeout(()=>$('msg').textContent='',6000);scrollTo(0,0)}
+/* Ansichten */
+const ds=d=>d.getDate()+'. '+dt(d,{month:'short'}).replace('.','').slice(0,3);
+const li=(f,sub)=>`<button class="li" data-a="fix" data-v="${esc(f.id)}"><span class="d">${ds(f.next)}</span><b>${esc(f.n)}</b><span class="a">${nf(f.a)}${sub?`<br><small>${sub}</small>`:''}</span></button>`;
+const note=f=>[f.p>1?PER[f.p]:'',f.old?'vorher '+nf(f.old):''].filter(Boolean).join(', ');
+const bars=(l,a)=>{const m=Math.max(...l.map(x=>x[1]),1);return l.map(([n,v])=>`<button class="m" data-a="${a}" data-v="${esc(n)}"><span>${esc(n)}</span><div><i style="width:${v/m*100}%"></i></div><em>${nf(v,0)}</em></button>`).join('')};
+const group=(l,c,v)=>{const g={};for(const x of l)g[c(x)]=(g[c(x)]||0)+v(x);return Object.entries(g).sort((a,b)=>b[1]-a[1])};
+const more=(a,v,t)=>`<button class="link" data-a="${a}" data-v="${v}">${t}</button>`;
+const V={
+start(){if(!DEMO&&!has())return leer('Übersicht');const main=[...INC].sort((a,b)=>b.a-a.a)[0],end=main?main.next:addM(NOW,1,1);
+  const due=FIX.filter(f=>f.next<end||(+f.next===+end&&!main)),res=sum(due,f=>f.a),free=(BAL??0)-res,fm=sum(FIX,perM),im=sum(INC,perM);
+  const until=main?'bis zum Gehalt am '+dt(end):'bis zum '+dt(end),w=BAL>0?Math.min(100,res/BAL*100):100;
+  return `<div class="top"><h1>Übersicht</h1>${DEMO?more('demoaus','','Beispiel beenden'):''}</div>
+  <section class="card p">${BAL===null?`<p class="mut sm">Noch offen ${until}</p><p class="num">${nf(res)}</p><p class="mut sm">Der Kontostand fehlt in deiner Datei.</p>`:
+  `<p class="mut sm">Frei ${until}</p><p class="num">${nf(free)}</p><div class="split" aria-hidden="true"><i style="width:${w}%"></i></div><div class="row sm mut"><span>${nf(res)} noch fällig</span><span>${nf(BAL)} auf dem Konto</span></div>`}</section>
+  <section class="card"><div class="hd"><h2>Nächste Abbuchungen</h2>${more('tab','fix','Alle')}</div>${FIX.slice(0,5).map(f=>li(f)).join('')||'<p class="mut" style="padding-bottom:12px">Noch keine regelmäßigen Kosten erkannt.</p>'}</section>
+  <button class="card li c" style="padding:10px 14px;border:0;background:var(--card)" data-a="tab" data-v="fix"><span><b>Fixkosten im Monat</b><small>${im?Math.round(fm/im*100)+' % deiner Einnahmen':'mit Miete, Verträgen und Abos'}</small></span><span class="a"><b>${nf(fm)}</b></span></button>`},
+fix(){if(!DEMO&&!has())return leer('Fixkosten');const fm=sum(FIX,perM);
+  return `<div class="top"><h1>Fixkosten</h1>${more('new','','Eintragen')}</div><section class="card p"><p class="mut sm">Pro Monat</p><p class="num k">${nf(fm)}</p><p class="mut sm">${nf(fm*12)} im Jahr</p></section>
+  ${FIX.length?`<section class="card">${group(FIX,f=>f.c,perM).map(([c])=>`<h2 class="gh">${esc(c)}</h2>${FIX.filter(f=>f.c===c).map(f=>li(f,note(f))).join('')}`).join('')}</section>`:'<section class="card p">Noch keine regelmäßigen Kosten erkannt. Je mehr Monate deine Datei umfasst, desto mehr findet die App.</section>'}`},
+tx(){if(!TX.length)return leer('Umsätze');const M=ym(NOW)+S.m,mm=new Date(Math.floor(M/12),M%12,1,12);const all=TX.filter(t=>ym(t.d)===M),out=all.filter(t=>t.a<0),spent=-sum(out,t=>t.a),prev=-sum(TX.filter(t=>t.a<0&&ym(t.d)===M-1&&(S.m||t.d.getDate()<=NOW.getDate())),t=>t.a),g=group(out,catOf,t=>-t.a);
+  return `<div class="top"><h1>Umsätze</h1><div class="mon"><button data-a="mon" data-v="-1" aria-label="Vorheriger Monat" ${TX[0]&&ym(TX[0].d)<M?'':'disabled'}><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b>${dt(mm,{month:'short',year:'numeric'})}</b><button data-a="mon" data-v="1" aria-label="Nächster Monat" ${S.m<0?'':'disabled'}><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+  <section class="card p"><p class="mut sm">Ausgegeben</p><p class="num k">${nf(spent)}</p>${prev?`<p class="mut sm">${nf(Math.abs(spent-prev))} ${spent>prev?'mehr':'weniger'} als im Vormonat${S.m?'':' bis zum gleichen Tag'}</p>`:''}</section>
+  ${g.length?`<section class="card">${bars(S.all?g:g.slice(0,4),'cat')}${g.length>4?more('all','',S.all?'Weniger anzeigen':`Alle ${g.length} Kategorien`):''}</section>`:''}
+  <input id="q" type="search" placeholder="Umsätze suchen" aria-label="Umsätze suchen" value="${esc(S.q)}" style="margin-bottom:12px">
+  ${S.fc?`<div class="hd s"><h2>${esc(S.fc)}</h2>${more('cat','','Filter entfernen')}</div>`:''}<section class="card" id="list">${list()}</section>`},
+konto(){return `<div class="top"><h1>Konto</h1></div><section class="card p" id="acct">${acct()}</section>
+  <section class="card p"><h2>Umsätze deiner Volksbank laden</h2><ol class="sm"><li>Online-Banking im Browser öffnen und zu den Umsätzen gehen.</li><li>Möglichst langen Zeitraum wählen, am besten ein Jahr.</li><li>Über Export oder Download als CSV speichern.</li><li>Die Datei hier auswählen.</li></ol>
+  <div class="bs">${pick}</div><p class="mut sm" style="margin-top:12px">Beim nächsten Mal lädst du einfach eine neue Datei dazu. Doppelte Buchungen erkennt Fixum.</p></section>
+  <section class="card p"><h2>Automatisch verbinden</h2><p class="mut sm" style="margin-top:4px">Noch nicht eingebaut. Geplant ist die Freigabe über den Bankdienst Enable Banking. Fixum selbst fragt nie nach deinen Zugangsdaten zur Bank.</p></section>
+  <section class="card">${has()?'<button class="li c" data-a="export"><b>Meine Daten herunterladen</b></button><button class="li c" data-a="delask"><b>Finanzdaten löschen</b></button>':''}<button class="li c" data-a="tab" data-v="legal"><b>Datenschutz und Impressum</b></button></section>`},
+legal(){const L=CFG.legal||{};return `<div class="top"><h1>Datenschutz</h1>${more('tab','konto','Zurück')}</div><section class="card p sm" style="padding-top:2px">
+  <h3>Verantwortlich und Impressum</h3><p>${[L.name,L.strasse,L.ort,L.mail].filter(Boolean).map(esc).join('<br>')||'Angaben folgen'}</p>
+  <h3>Welche Daten</h3><p>Fixum speichert die Umsätze, die du aus einer Datei lädst (Datum, Name, Verwendungszweck, Betrag), den Kontostand mit den letzten vier Zeichen der Kontonummer und deine eigenen Einträge. Die Auswertung läuft auf deinem Gerät.</p>
+  <h3>Ohne Konto</h3><p>Alles bleibt auf deinem Gerät, nichts wird übertragen.</p>
+  <h3>Mit Konto</h3><p>Damit deine Geräte denselben Stand haben, werden die Daten bei Supabase (Supabase Inc., USA) auf Servern in Frankfurt am Main gespeichert. Die Übertragung ist verschlüsselt, und andere Nutzer haben keinen Zugriff. Technisch könnte der Betreiber der Datenbank die Daten einsehen. Grundlage ist der Vertrag mit dir (Art. 6 Abs. 1 b DSGVO).</p>
+  <h3>Ein Konto für drei Apps</h3><p>Dein Konto gilt auch für armoire und Lumi. Finanzdaten liegen in einer eigenen Tabelle und werden dort nicht angezeigt. Löschst du dein Konto in armoire, werden auch die Fixum-Daten in der Cloud gelöscht.</p>
+  <h3>Hosting</h3><p>Die Seite liegt bei GitHub Pages (GitHub Inc., USA). Beim Aufruf verarbeitet GitHub deine IP-Adresse. Fixum nutzt keine Werbung und keine Statistik-Dienste.</p>
+  <h3>Deine Rechte</h3><p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch und Beschwerde bei einer Aufsichtsbehörde. Herunterladen und löschen kannst du deine Daten unter Konto.</p></section>`}};
+const pick='<label class="file" style="margin:0">CSV-Datei wählen<input type="file" id="csv" accept=".csv,text/csv,text/plain"></label>';
+const leer=t=>`<div class="top"><h1>${t}</h1></div><section class="card p"><h2>Noch keine Umsätze</h2><p class="mut sm" style="margin-top:4px">${CL.uid?'Lade die Umsätze deiner Bank, dann erkennt Fixum Miete, Verträge und Abos von selbst.':'Hast du schon ein Konto aus armoire oder Lumi? Dann melde dich mit denselben Daten an.'}</p><div class="bs">${CL.uid||CL.st==='off'?pick:'<button class="btn" data-a="tab" data-v="konto">Anmelden</button>'}<button class="btn g" data-a="demo">Beispiel ansehen</button></div></section>`;
+function acct(){const m=(CL.err?`<p class="err" role="alert">${esc(CL.err)}</p>`:'')+(CL.msg?`<p class="mut sm" role="status" style="margin-top:8px">${esc(CL.msg)}</p>`:'');
+  if(CL.st==='off')return `<h2>Konto</h2><p class="mut sm" style="margin-top:4px">Konten sind hier nicht verfügbar. Deine Daten bleiben auf diesem Gerät.</p>`;
+  if(CL.st==='in'&&CL.step==='newpw')return `<h2>Neues Passwort</h2><p class="mut sm">Es gilt danach auch für armoire und Lumi.</p><form id="pwf"><label for="pw1">Neues Passwort, mindestens 8 Zeichen<input id="pw1" type="password" autocomplete="new-password"></label>${m}<div class="bs"><button class="btn w">Speichern</button></div></form>`;
+  if(CL.st==='in')return `<h2>${esc(CL.email)}</h2><p class="mut sm" style="margin-top:2px">Ein Konto für armoire, Lumi und Fixum</p>${m}<div class="bs"><button class="btn g" data-a="sync" ${CL.busy?'disabled':''}>${CL.busy?'Wird abgeglichen':'Jetzt abgleichen'}</button><button class="btn g" data-a="outask">Abmelden</button></div>`;
+  const nw=CL.mode==='new';return `<h2>Ein Konto für armoire, Lumi und Fixum</h2><div class="seg"><button data-a="amode" data-v="in" aria-pressed="${!nw}">Anmelden</button><button data-a="amode" data-v="new" aria-pressed="${nw}">Neues Konto</button></div>
+  <p class="mut sm">${nw?'Nur nötig, wenn du noch keins aus armoire oder Lumi hast. Du bekommst eine Mail mit einem Link zum Bestätigen.':'Mit derselben E-Mail und demselben Passwort wie in armoire oder Lumi.'}</p>
+  <form id="af"><label for="em">E-Mail<input id="em" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" value="${esc(CL.email)}"></label><label for="pw">${nw?'Neues Passwort, mindestens 8 Zeichen':'Passwort'}<input id="pw" type="password" autocomplete="${nw?'new-password':'current-password'}"></label>${m}<div class="bs"><button class="btn w" ${CL.busy?'disabled':''}>${nw?'Konto anlegen':'Anmelden'}</button></div></form>${nw?'':'<button class="link" data-a="forgot">Passwort vergessen</button>'}`}
+function list(){const M=ym(NOW)+S.m,q=S.q.toLowerCase();const l=TX.filter(t=>(q?(t.n+' '+t.p).toLowerCase().includes(q):ym(t.d)===M)&&(!S.fc||catOf(t)===S.fc)).reverse();
+  return (q?`<p class="mut sm" style="padding:10px 0">${l.length} Treffer in allen Monaten, zusammen ${nf(sum(l,t=>t.a))}</p>`:'')+(l.slice(0,250).map(t=>`<button class="li" data-a="tx" data-v="${TX.indexOf(t)}"><span class="d">${ds(t.d)}</span><b>${esc(t.n)}</b><span class="a ${t.a>0?'in':''}">${t.a>0?'+':''}${nf(t.a)}</span></button>`).join('')||'<p class="mut" style="padding:12px 0">Keine Buchungen gefunden.</p>')}
+const TABS=[['start','Übersicht','<path d="M4 11l8-7 8 7v9H4z"/>'],['fix','Fixkosten','<path d="M4 9h16M8 3v4M16 3v4M4 5h16v15H4zM8 14h5"/>'],['tx','Umsätze','<path d="M4 6h16M4 12h16M4 18h10"/>'],['konto','Konto','<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/>']];
+function render(){$('app').innerHTML=V[S.tab]();$('nav').innerHTML=TABS.map(([k,n,p])=>`<button data-a="tab" data-v="${k}" ${S.tab===k||k==='konto'&&S.tab==='legal'?'aria-current="page"':''}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>${n}</button>`).join('')}
+function go(t){S.tab=t;render();scrollTo(0,0)}
+const catSel=(id,v)=>`<label for="${id}">Kategorie<select id="${id}">${NAMES.map(n=>`<option ${n===v?'selected':''}>${n}</option>`).join('')}</select></label>`;
+let cur;const open=h=>{$('dlg').innerHTML=h;if(!$('dlg').open)$('dlg').showModal()},close='<button class="btn g" data-a="close">Schließen</button>';
+const H={tab:go,close(){$('dlg').close()},mon(v){S.m+=+v;S.fc='';render()},cat(v){S.fc=S.fc===v?'':v;S.q='';render();$('q').scrollIntoView({block:'center'})},
+  all(){S.all=!S.all;render()},demo(){NOW=mid(new Date());demo();go('start')},demoaus(){show();go('start')},
+  fix(v){const f=FIX.find(x=>x.id===v);if(!f)return;cur=f;open(`<h1>${esc(f.n)}</h1><p class="num k" style="margin-top:6px">${nf(f.a)}</p><p class="mut">${PER[f.p]}, ${nf(f.a*12/f.p)} im Jahr</p>${f.old?`<p class="note">Seit ${dt(f.since,{month:'long',year:'numeric'})} teurer: vorher ${nf(f.old)}, jetzt ${nf(f.a)}.</p>`:''}<p style="margin-top:14px">Nächste Abbuchung voraussichtlich am <b>${dt(f.next,{day:'numeric',month:'long',year:'numeric'})}</b>.</p>${catSel('fcat',f.c)}
+    ${f.l.length?`<p style="font-weight:600;margin-top:14px">Letzte Abbuchungen</p>${f.l.slice(-6).reverse().map(t=>`<div class="row" style="padding:7px 0;border-bottom:1px solid var(--line)"><span>${dt(t.d,{day:'numeric',month:'long',year:'numeric'})}</span><b>${nf(-t.a)}</b></div>`).join('')}`:''}<div class="bs">${close}<button class="btn g" data-a="hide">${f.own?'Löschen':'Gehört nicht zu Fixkosten'}</button></div>`)},
+  hide(){if(cur.own)P.own=P.own.filter(o=>o.id!==cur.id);else P.hide[cur.id]=1;save();const c=cur;H.close();calc();render();$('msg').innerHTML=`<div class="row"><span>${esc(c.n)} entfernt.</span><button class="btn g" data-a="undo">Rückgängig</button></div>`;scrollTo(0,0);clearTimeout(mt);mt=setTimeout(()=>$('msg').textContent='',8000)},
+  undo(){if(cur.own)P.own.push(cur.src);else delete P.hide[cur.id];$('msg').textContent='';save();calc();render()},
+  tx(v){const t=TX[v];cur=t;open(`<h1>${esc(t.n)}</h1><p class="num k" style="margin-top:6px">${nf(t.a)}</p><p class="mut">${dt(t.d,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p>${t.p?`<p class="note" style="overflow-wrap:anywhere">${esc(t.p)}</p>`:''}${t.a<0?catSel('fcat',catOf(t))+`<p class="mut sm" style="margin-top:6px">Gilt für alle Buchungen von ${esc(t.n)}.</p>`:''}<div class="bs">${close}</div>`)},
+  new(){open(`<h1>Kosten eintragen</h1><p class="mut" style="margin-top:8px">Für alles, was nicht über das Konto läuft oder noch nicht erkannt wurde.</p><form id="nf"><label for="nn">Name<input id="nn" required maxlength="40" placeholder="zum Beispiel Garage"></label><label for="na">Betrag in Euro<input id="na" inputmode="decimal" required placeholder="35,00"></label><label for="np">Wie oft<select id="np">${Object.entries(PER).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></label><label for="nd">Tag im Monat<input id="nd" type="number" min="1" max="31" value="1" required></label>${catSel('nc','Wohnen')}<p id="ne" role="alert" style="color:var(--ink);font-weight:700;margin-top:10px"></p><div class="bs"><button class="btn">Speichern</button>${close.replace('Schließen','Abbrechen').replace('<button','<button type="button"')}</div></form>`)}};
+document.addEventListener('click',e=>{if(e.target===$('dlg'))return $('dlg').close();const b=e.target.closest('[data-a]');if(b)H[b.dataset.a](b.dataset.v)});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='af')return CL.mode==='new'?signup():login();if(e.target.id==='pwf')return newpw();const a=num($('na').value);if(!(a>0)){$('ne').textContent='Bitte gib einen Betrag über 0 ein.';return}P.own.push({id:'own'+Date.now(),n:$('nn').value.trim(),a,p:+$('np').value,day:+$('nd').value,c:$('nc').value});save();$('dlg').close();calc();render()});
+document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;$('list').innerHTML=list()}});
+document.addEventListener('change',e=>{if(e.target.id==='csv'&&e.target.files[0]){const f=e.target.files[0];e.target.value='';read(f)};if(e.target.id==='fcat'){P.cat[cur.k]=e.target.value;save();calc();render()}});
+
+/* ===== Speicher auf dem Gerät ===== */
+let DB;const idb=()=>DB||(DB=new Promise((ok,no)=>{const r=indexedDB.open('fixum',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>{DB=null;no(r.error)}}));
+const kv=async(k,v)=>{const d=await idb();return new Promise((ok,no)=>{const t=d.transaction('kv',v===undefined?'readonly':'readwrite'),r=v===undefined?t.objectStore('kv').get(k):t.objectStore('kv').put(v,k);t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)})};
+let dbErr=0;const keep=()=>dbErr?Promise.resolve():kv('state',D).catch(()=>say('Speichern auf dem Gerät hat nicht geklappt.'));
+function save(){if(DEMO)return;keep();mark();clearTimeout(save.t);save.t=setTimeout(cSync,1200)}
+/* ===== Konto und Abgleich (gleiches Supabase-Projekt wie armoire und Lumi) ===== */
+const metaDef=()=>({uid:'',cur:'',h:{},mt:{}});let M=metaDef(),sb=null;
+const stab=v=>Array.isArray(v)?'['+v.map(stab).join()+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().filter(k=>v[k]!==undefined).map(k=>JSON.stringify(k)+':'+stab(v[k])).join()+'}':JSON.stringify(v??null);
+const hsh=v=>{const s=stab(v);let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)+'.'+s.length};
+const keysOf=()=>{const o={};if(stab(D.set)!==stab(leerSet())||M.h.set)o.set=D.set;for(const m in D.m)o['m/'+m]=D.m[m];return o};
+function setK(k,v){if(k==='set')D.set=Object.assign(leerSet(),v||{});else if(k.startsWith('m/')){if(v)D.m[k.slice(2)]=v;else delete D.m[k.slice(2)]}}
+const keepM=()=>kv('sync',M).catch(()=>{});
+function mark(){if(!CL.uid)return;const o=keysOf();for(const k in o)if(M.h[k]!==hsh(o[k]))M.mt[k]=Date.now();for(const k in M.h)if(!(k in o)&&M.h[k]!==hsh(null))M.mt[k]=Date.now();keepM()}
+const acctR=()=>{const n=$('acct');if(!n)return;const e=$('em')?.value,p=$('pw')?.value;n.innerHTML=acct();if(e&&$('em'))$('em').value=e;if(p&&$('pw'))$('pw').value=p};
+async function cSync(){
+  if(!sb||!CL.uid||dbErr)return;if(CL.busy){CL.again=1;return}
+  if(!navigator.onLine){CL.msg='Offline. Der Abgleich läuft, sobald du wieder online bist.';return acctR()}
+  const uid=CL.uid,still=()=>{if(CL.uid!==uid)throw 'stop'};CL.busy=1;CL.err='';acctR();let ch=false;
+  try{const first=!M.cur,from=M.cur?new Date(Date.parse(M.cur)-60000).toISOString():'1970-01-01T00:00:00Z';let max=M.cur||'';
+    for(let pg=0;;pg++){const{data,error}=await sb.from('fixum_records').select('k,data,deleted,updated_at').gt('updated_at',from).order('updated_at').range(pg*200,pg*200+199);if(error)throw error;still();
+      for(const r of data){const rv=r.deleted?null:r.data,lv=keysOf()[r.k],rh=hsh(rv),lh=hsh(lv),mine=lv!==undefined&&M.h[r.k]!==lh;
+        if(rh!==lh){if(r.k.startsWith('m/')&&mine&&rv){const x=merge(rv,lv);if(hsh(x)!==lh)ch=true;setK(r.k,x)}
+          else if(first||M.h[r.k]===undefined||!((M.mt[r.k]||0)>Date.parse(r.updated_at))){setK(r.k,rv);delete M.mt[r.k];ch=true}
+        }else delete M.mt[r.k];
+        M.h[r.k]=rh;if(r.updated_at>max)max=r.updated_at}
+      if(data.length<200)break}
+    const all=keysOf(),rows=[];for(const k in all)if(M.h[k]!==hsh(all[k]))rows.push({k,data:JSON.parse(JSON.stringify(all[k])),deleted:false});
+    for(const k in M.h)if(!(k in all)&&M.h[k]!==hsh(null))rows.push({k,data:null,deleted:true});
+    for(let i=0;i<rows.length;i+=50){const part=rows.slice(i,i+50),{data,error}=await sb.from('fixum_records').upsert(part,{onConflict:'user_id,k'}).select('k,updated_at');if(error)throw error;still();
+      for(const r of data){const w=part.find(x=>x.k===r.k);M.h[r.k]=hsh(w.data);delete M.mt[r.k];if(r.updated_at>max)max=r.updated_at}}
+    M.cur=max||new Date().toISOString();M.uid=uid;await keep();await keepM();CL.ok=1;CL.msg='Abgeglichen um '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})
+  }catch(e){if(e!=='stop'){console.warn(e);CL.ok=0;CL.msg='';CL.err=/fixum_records|schema cache/i.test(e?.message||'')?'Fixum ist in der Datenbank noch nicht eingerichtet. Deine Daten bleiben auf dem Gerät.':'Der Abgleich hat nicht geklappt. Deine Daten bleiben auf dem Gerät und werden später abgeglichen.'}}
+  CL.busy=0;if(ch&&!DEMO){show();$('app').contains(document.activeElement)&&/INPUT|SELECT/.test(document.activeElement.tagName)?acctR():render()}else acctR();
+  if(CL.again){CL.again=0;setTimeout(cSync,300)}}
+const AE=m=>/invalid login/i.test(m)?'E-Mail oder Passwort stimmt nicht.':/not confirmed/i.test(m)?'Bitte bestätige zuerst deine E-Mail über den Link in der Mail. Schau auch im Spam-Ordner nach.':/already registered/i.test(m)?'Für diese E-Mail gibt es schon ein Konto, vielleicht aus armoire oder Lumi. Melde dich einfach an.':/at least|weak/i.test(m)?'Das Passwort ist zu kurz oder zu einfach.':/rate limit|too many/i.test(m)?'Zu viele Versuche. Bitte warte kurz.':/fetch|network/i.test(m)?'Keine Verbindung. Bitte prüfe dein Internet.':'Das hat nicht geklappt: '+m;
+const err=t=>{CL.busy=0;CL.err=t;CL.msg='';acctR()},home=()=>location.origin+location.pathname,cred=()=>[CL.email=$('em').value.trim(),$('pw').value];
+async function login(){if(CL.busy)return;const[email,password]=cred();if(!email||!password)return err('Bitte trag E-Mail und Passwort ein.');CL.busy=1;CL.err=CL.msg='';acctR();const{error}=await sb.auth.signInWithPassword({email,password});CL.busy=0;error?err(AE(error.message)):acctR()}
+async function signup(){if(CL.busy)return;const[email,password]=cred();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return err('Bitte gib eine gültige E-Mail-Adresse ein.');if(password.length<8)return err('Bitte wähle ein Passwort mit mindestens 8 Zeichen.');
+  CL.busy=1;CL.err=CL.msg='';acctR();const{data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:home()}});CL.busy=0;
+  if(error||data?.user?.identities?.length===0){const m=error?.message||'already registered';if(/already registered/i.test(m))CL.mode='in';return err(AE(m))}
+  if(!data?.session){CL.mode='in';CL.msg='Bitte bestätige deine E-Mail über den Link in der Mail und melde dich dann hier an. Schau auch im Spam-Ordner nach.'}acctR()}
+async function newpw(){const p=$('pw1').value;if(p.length<8)return err('Bitte wähle ein Passwort mit mindestens 8 Zeichen.');const{error}=await sb.auth.updateUser({password:p});if(error)return err(AE(error.message));CL.step='';CL.err='';CL.msg='Passwort geändert. Es gilt auch für armoire und Lumi.';acctR()}
+async function wipe(){D={m:{},set:leerSet()};await keep();S.m=0;S.q=S.fc='';show()}
+Object.assign(H,{amode(v){CL.mode=v;CL.err=CL.msg='';acctR()},sync(){cSync()},
+  async forgot(){CL.email=$('em').value.trim();if(!CL.email)return err('Bitte trag zuerst deine E-Mail ein.');const{error}=await sb.auth.resetPasswordForEmail(CL.email,{redirectTo:home()});if(error)return err(AE(error.message));CL.err='';CL.msg='Wir haben dir eine Mail zum Zurücksetzen geschickt.';acctR()},
+  outask(){open(`<h1>Abmelden</h1><p style="margin-top:8px">Sollen deine Finanzdaten auf diesem Gerät bleiben?${CL.ok?' In deinem Konto sind sie gespeichert.':''}</p>${CL.ok?'':'<p class="note">Der letzte Abgleich hat nicht geklappt. Was noch nicht im Konto ist, geht beim Entfernen verloren.</p>'}<div class="bs"><button class="btn w" data-a="out" data-v="weg">Abmelden und vom Gerät entfernen</button><button class="btn g w" data-a="out">Abmelden, Daten behalten</button><button class="btn g w" data-a="close">Abbrechen</button></div>`)},
+  /* scope local: nur Fixum auf diesem Gerät abmelden, nicht armoire und Lumi */
+  async out(v){$('dlg').close();CL.uid='';clearTimeout(save.t);await sb.auth.signOut({scope:'local'});if(v==='weg'){M=metaDef();await keepM();await wipe()}CL.st='out';CL.err='';CL.msg='Abgemeldet.';go('konto')},
+  delask(){open(`<h1>Finanzdaten löschen</h1><p style="margin-top:8px">Alle Umsätze, Zuordnungen und eigenen Kosten werden gelöscht${CL.uid?', auf diesem Gerät und in deinem Konto':''}. Dein Konto, armoire und Lumi bleiben unverändert.</p><div class="bs"><button class="btn w" data-a="del">Endgültig löschen</button><button class="btn g w" data-a="close">Abbrechen</button></div>`)},
+  async del(){$('dlg').close();await wipe();save();go('konto');say('Finanzdaten gelöscht.')},
+  export(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'Fixum',konto:CL.uid?CL.email:null,daten:D},null,1)],{type:'application/json'}));a.download='fixum-daten-'+iso(new Date())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}});
+async function onS(ses){const uid=ses?.user?.id||'';if(!uid){if(CL.uid||CL.st!=='out'){CL.uid='';CL.st='out';render()}return}
+  CL.email=ses.user.email||'';CL.st='in';if(CL.uid===uid)return acctR();
+  if(M.uid&&M.uid!==uid){if(has()&&!confirm('Auf diesem Gerät sind Finanzdaten eines anderen Kontos. Sollen sie hier durch die Daten dieses Kontos ersetzt werden?')){await sb.auth.signOut({scope:'local'});CL.st='out';return acctR()}M=metaDef();await keepM();await wipe()}
+  CL.uid=uid;CL.mode='in';if(!DEMO)render();cSync()}
+async function boot(){
+  if(CFG.supabaseUrl&&window.supabase)CL.st='out';
+  try{const d=await kv('state');if(d)D={m:d.m||{},set:Object.assign(leerSet(),d.set)};M=Object.assign(metaDef(),await kv('sync'))}catch(e){dbErr=1}
+  show();render();if(dbErr)return say('Deine Daten konnten nicht geladen werden. Bitte schließ Fixum ganz und öffne es neu.');
+  navigator.storage?.persist?.().catch(()=>{});
+  if(CL.st==='out')try{sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'fixum-auth'}});
+    let q=Promise.resolve();sb.auth.onAuthStateChange((ev,ses)=>{if(ev==='PASSWORD_RECOVERY'){CL.step='newpw';S.tab='konto';render()}setTimeout(()=>{q=q.then(()=>onS(ses)).catch(console.warn)},0)})
+  }catch(e){console.warn(e);CL.st='off';render()}
+  if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}
+addEventListener('online',cSync);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(!DEMO&&!$('dlg').open&&!$('app').contains(document.activeElement)){show();render()}cSync()}});
+boot();
+}</script></body></html>
