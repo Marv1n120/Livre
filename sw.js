@@ -1,5 +1,5 @@
 /* Fixum Service Worker: App offline nutzbar. Bei jeder Veröffentlichung VERSION hochzählen. */
-const VERSION = 'fixum-v1';
+const VERSION = 'fixum-v2';
 const FILES = ['./', 'index.html', 'config.js', 'manifest.json', 'vendor/supabase.js', 'fonts/schibsted-grotesk-latin-wght-normal.woff2', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 // Nur eigene alte Speicher löschen: armoire und Lumi liegen unter derselben Adresse.

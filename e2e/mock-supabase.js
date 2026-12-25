@@ -7,7 +7,7 @@
     const emit = (ev, s) => { sess = s; s ? localStorage.setItem(SK, JSON.stringify(s)) : localStorage.removeItem(SK); cbs.forEach(f => f(ev, s)); };
     window.__emit = emit;
     const auth = {
-      async getSession() { return { data: { session: sess } }; },
+      async getSession() { return { data: { session: sess && { ...sess, access_token: 't' } } }; },
       onAuthStateChange(f) { cbs.push(f); setTimeout(() => f('INITIAL_SESSION', sess), 0); return { data: { subscription: { unsubscribe() {} } } }; },
       async signInWithPassword(c) { const r = await call('login', c); if (r.error) return { error: r.error }; emit('SIGNED_IN', r.session); return { data: r, error: null }; },
       async signUp(c) { const r = await call('signup', c); return r.error ? { data: {}, error: r.error } : { data: { session: null }, error: null }; },
