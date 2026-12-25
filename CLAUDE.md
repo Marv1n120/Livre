@@ -34,7 +34,7 @@ Marvins Kalender-App (Lune, Repo Marv1n120/Notify) nutzt dasselbe Konto. Livre l
 - Ansicht `V.kal`: alle Termine 60 Tage, Kalender einzeln abwählen (`set.kx`), ganz aus (`set.koff`). Test `node e2e/kalender.js`.
 
 ## Offen
-Automatische Verbindung zur Emsländischen Volksbank über Enable Banking (nur lesen; privater Schlüssel nur als Secret in einer Supabase Edge Function). Noch zu prüfen, ob die Bank dort auswählbar ist. Import nur mit nachgebauter Volksbank-CSV getestet.
+Automatische Verbindung zur Bank über Enable Banking (nur lesen; privater Schlüssel nur als Secret in einer Supabase Edge Function). Noch zu prüfen, ob die Bank dort auswählbar ist. Import nur mit nachgebauter Volksbank-CSV getestet.
 
 ## Test
 `node e2e/konto.js`, `node e2e/kalender.js`, `node e2e/banken.js` und `node e2e/wuensche.js` (Playwright, Supabase-Attrappe, gemeinsame Umgebung `e2e/lib.js`; mit `SUCHE=<pfad>` wird auch die Claude-Seite geprüft). Echte Internetsuche und echte Shops sind nicht getestet. `setup.sql` gegen Postgres 16 geprüft.
