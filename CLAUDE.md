@@ -4,13 +4,13 @@ Besitzer: Marvin. Sprache der App und aller Antworten: Deutsch, keine Emojis. Mo
 
 ## Technik
 - `index.html` (HTML, CSS, Vanilla JS, kein Build), `config.js`, `sw.js` (bei jeder Veröffentlichung `VERSION` hochzählen), `vendor/supabase.js`, `fonts/`, `supabase/setup.sql`.
-- Design: klein, ruhig, übersichtlich, weiß/hellgrau mit einem Grünton (`--em`). Ausdrücklicher Wunsch: nichts Großes, nichts Buntes.
+- Design (25.12.2026, Marvin wählte "Mischung aus 2 (Flächen) und 4 (In Sätzen)" vom Board Artifact PnfDL7BZEfFzwax3v3JDx8): Figtree, ein Blau in Abstufungen, Abschnitte über die volle Breite abwechselnd weiß und `--soft` (`section.t`), jeder beginnt mit einem Satz (`.say`, Zahl hervorgehoben `.x`/`.num`), Kopf `.hero` dunkelblau. Flächen `tiles()` (Größe = Betrag, unter 5 % in "Weitere"), Verlauf gegen Vormonat `verlauf()`. Termine in der Leiste apricot, sonst keine zweite Farbe. Weiter gilt: nichts Riesiges, nichts Buntes.
 - `D` = gespeicherter Stand (IndexedDB "fixum"): `m` (Umsätze je Monat "JJJJ-MM"), `set` (cat, hide, own, bals). `P` zeigt auf `D.set` oder die Beispieldaten (`DEMO`, nie gespeichert).
 - `detect` erkennt regelmäßige Zahlungen über Abstände und Beträge, `CAT` ordnet Kategorien zu (erste passende Regel gewinnt; kurze Namen mit `\b` absichern, "ewe" steckt in "REWE").
 - CSV-Import `csv`/`read`, `merge` verhindert doppelte Buchungen.
 
 ## Konto
-Ein Konto für armoire, Lumi und Fixum: gleiches Supabase-Projekt, eigene Tabelle `fixum_records` (RLS). Abgleich `cSync`: Monate werden bei gleichzeitiger Änderung zusammengeführt, sonst gewinnt die spätere Änderung. Abmelden immer mit `scope:'local'`, sonst werden auch die anderen Apps abgemeldet. Konto löschen geht in armoire und löscht über `on delete cascade` auch Fixum.
+Ein Konto für armoire, Lumi, Lune (Kalender) und Fixum: gleiches Supabase-Projekt, eigene Tabelle `fixum_records` (RLS). Abgleich `cSync`: Monate werden bei gleichzeitiger Änderung zusammengeführt, sonst gewinnt die spätere Änderung. Abmelden immer mit `scope:'local'`, sonst werden auch die anderen Apps abgemeldet. Konto löschen geht in armoire und löscht über `on delete cascade` auch Fixum.
 
 ## Wünsche und Preissuche (25.12.2026)
 - Tab "Wünsche" (`V.wish`): Name, "Name 15 €" oder Shop-Link eintragen (`addW`). Gespeichert in `D.w[id]` {n, p, s Shop, u Link, img, pr 1 brauche ich / 0 kann warten, at, o Angebote, tip, chk Preisdatum, done}, ein Sync-Schlüssel je Wunsch (`w/<id>`). `W` zeigt auf `D.w` oder die Beispiele.
@@ -21,8 +21,14 @@ Ein Konto für armoire, Lumi und Fixum: gleiches Supabase-Projekt, eigene Tabell
 - idealo hat keine frei nutzbare Schnittstelle und sperrt Abrufe: darum nur Link "Bei idealo vergleichen" und die Claude-Suche, nicht auslesen. Im Hintergrund (App zu) wird nichts geprüft, keine Mitteilungen.
 - Tab "Ausgaben" (vorher Umsätze): 12 Monate als Säulen, Eingenommen/Übrig, alle Kategorien mit Anteil, Kategorie antippen = wo bezahlt und jede Buchung.
 
+## Kalender (25.12.2026)
+Marvins Kalender-App (Lune, Repo Marv1n120/Notify) nutzt dasselbe Konto. Fixum liest nur: `kalPull` nach dem Abgleich (höchstens jede Minute) aus `kal_cals` und `kal_events` (RLS: nur Kalender, in denen man Mitglied ist), gekürzt in IndexedDB-Key `kal` (`KAL`, `K` zeigt auf KAL oder Beispiel). An Lune wurde nichts geändert; Datenform dort: `data = {t, ad, s, e, rr {f,i,wd,u}, ex, loc}`, `occ` hier muss zu `occOf` dort passen.
+- `evs(von, bis)` liefert Termine mit Kosten. Reihenfolge: eigener Betrag für den Termin (`D.e['<id>@<Tag>']`), Betrag im Titel ("Kino 25 €"), abgesagt = 0, üblicher Betrag (`D.e[<Regel>|'t:<titel>']`), Regel `ER` (Kino, Café, Essen gehen …: Median eigener Buchungen ab 2, sonst Schätzung). Shopping, Reise, Konzert, Geburtstag fragen erst nach einem Budget (Vorschlag, nicht eingerechnet). Beträge synchron als `e/<key>` in `fixum_records`, nie in Lune (gemeinsame Kalender).
+- Übersicht: frei = Kontostand − Fixkosten − Termine bis zum Gehalt. `plan()` zieht Termine nur ab, soweit sie den üblichen Alltag der Kategorie übersteigen (`catDay`), sonst doppelt. Passende Buchung am Tag der letzten Buchung = schon bezahlt.
+- Ansicht `V.kal`: alle Termine 60 Tage, Kalender einzeln abwählen (`set.kx`), ganz aus (`set.koff`). Test `node e2e/kalender.js`.
+
 ## Offen
 Automatische Verbindung zur Emsländischen Volksbank über Enable Banking (nur lesen; privater Schlüssel nur als Secret in einer Supabase Edge Function). Noch zu prüfen, ob die Bank dort auswählbar ist. Import nur mit nachgebauter Volksbank-CSV getestet.
 
 ## Test
-`node e2e/konto.js` und `node e2e/wuensche.js` (Playwright, Supabase-Attrappe, gemeinsame Umgebung `e2e/lib.js`; mit `SUCHE=<pfad>` wird auch die Claude-Seite geprüft). Echte Internetsuche und echte Shops sind nicht getestet. `setup.sql` gegen Postgres 16 geprüft.
+`node e2e/konto.js`, `node e2e/kalender.js` und `node e2e/wuensche.js` (Playwright, Supabase-Attrappe, gemeinsame Umgebung `e2e/lib.js`; mit `SUCHE=<pfad>` wird auch die Claude-Seite geprüft). Echte Internetsuche und echte Shops sind nicht getestet. `setup.sql` gegen Postgres 16 geprüft.

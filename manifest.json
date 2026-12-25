@@ -1,2 +1,2 @@
-{ "name": "Fixum", "short_name": "Fixum", "description": "Fixkosten, Abos und Umsätze im Überblick", "lang": "de", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#f5f5f4", "theme_color": "#f5f5f4",
+{ "name": "Fixum", "short_name": "Fixum", "description": "Fixkosten, Abos und Umsätze im Überblick", "lang": "de", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#14289a", "theme_color": "#14289a",
   "icons": [ { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }, { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" } ] }

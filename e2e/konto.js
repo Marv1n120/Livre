@@ -9,7 +9,7 @@ const login=async(p,e,w)=>{await tab(p,'konto');await p.fill('#em',e);await p.fi
 const fix=async p=>{await tab(p,'fix');return p.$$eval('.li b',x=>x.map(y=>y.textContent))};const count=()=>db.rows.filter(x=>x.u==='u1'&&/^m/.test(x.k)&&!x.deleted).flatMap(x=>x.data).length;
 (async()=>{const b=await chromium.launch(),shot=process.env.SHOT;
   const a=await dev(b);ok('leerer Start',/Noch keine Umsätze/.test(await a.innerText('#app')));if(shot)await a.screenshot({path:shot+'k1.png'});
-  await a.click('[data-a=demo]');ok('Beispiel',/Hausverwaltung/.test(await a.innerText('#app')));await a.click('[data-a=demoaus]');ok('Beispiel nicht gespeichert',/Noch keine/.test(await a.innerText('#app')));
+  await a.click('[data-a=demo]');ok('Beispiel',/kannst du noch[\s\S]*Wohnen/.test(await a.innerText('#app')));await a.click('[data-a=demoaus]');ok('Beispiel nicht gespeichert',/Noch keine/.test(await a.innerText('#app')));
   await login(a,'m@x.de','falsch');ok('falsches Passwort',/stimmt nicht/.test(await a.innerText('#acct')));if(shot)await a.screenshot({path:shot+'k2.png',fullPage:true});
   await a.click('[data-v=new]');await a.fill('#pw','passwort9');await a.click('#af .btn');await wait(200);ok('Konto gibt es schon (Lumi/armoire)',/schon ein Konto/.test(await a.innerText('#acct')));
   await load(a,file([1,2,3,4]));ok('ohne Konto geladen',(await fix(a)).length===2);ok('nichts übertragen',!db.rows.length);

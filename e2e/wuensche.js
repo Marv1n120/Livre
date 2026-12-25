@@ -15,7 +15,7 @@ const add=async(p,t)=>{await tab(p,'wish');await p.fill('#wn',t);await p.press('
   await p.evaluate(t=>navigator.clipboard.writeText(t),enc({r:[{id,n:'Nike Socken',up:20,tip:'Warten <b>lohnt</b> nicht.',o:[{n:'Nike Everyday 3er',p:15.99,s:'Shop A',u:'https://a.example/x'},{n:'Nike <img src=x onerror=alert(1)>',p:13.5,s:'Shop B',u:'javascript:alert(1)'},{n:'kaputt',p:'abc'}]}]}));
   await p.click('[data-a=paste]');await wait(200);ok('Preis übernommen, Angebot gegen üblichen Preis',/15,99/.test(await txt(p))&&/20 % günstiger/.test(await txt(p)));
   await p.click('.w1');const d=await p.innerText('#dlg');ok('Angebote und Tipp',/Shop B/.test(d)&&/<b>lohnt/.test(d)&&await p.$$eval('#dlg img',x=>x.length)===0&&!(await p.innerHTML('#dlg')).includes('javascript:'));if(SH)await p.screenshot({path:SH+'w1.png'});
-  await p.click('[data-a=offer][data-v="1"]');ok('anderes Angebot gewählt',/13,50/.test(await p.innerText('#dlg .num')));await p.click('#dlg [data-a=close]');
+  await p.click('[data-a=offer][data-v="1"]');ok('anderes Angebot gewählt',/13,50/.test(await p.innerText('#dlg .big')));await p.click('#dlg [data-a=close]');
   await tab(p,'konto');await p.setInputFiles('#csv',file());await wait(300);await tab(p,'wish');
   // 500 Kontostand - 100 Puffer - 5 Tage Alltag zu 10 = 350 bis 15.6.; danach je Monat +2000 -1000 -10*Tage (30, 31, …)
   ok('übrig bis zum Gehalt = 350',/350,00/.test(await p.innerText('.num')),await p.innerText('.num'));
@@ -28,7 +28,7 @@ const add=async(p,t)=>{await tab(p,'wish');await p.fill('#wn',t);await p.press('
   await p.click('[data-a=undo]');await p.click('.w1:nth-child(4)');await p.click('[data-a=wdel]');ok('gelöscht',!/Auto/.test(await txt(p)));await p.click('[data-a=undo]');ok('Rückgängig',/Auto/.test(await txt(p)));
   await p.click('.w1:nth-child(1)');await p.selectOption('#wr','0');await p.fill('#wp','0');await p.click('#we .btn');ok('Preis 0 abgelehnt',/über 0/.test(await p.innerText('#wm')));await p.fill('#wp','14,50');await p.click('#we .btn');ok('kann warten: ans Ende',/Nike/.test(await p.innerText('.w1:nth-child(4)')));
   await p.click('[data-a=res]');await p.fill('#rp','0');await p.click('#rf .btn');ok('Puffer 0: 450 übrig',/450,00/.test(await p.innerText('.num')));
-  await p.reload();await p.waitForSelector('nav button');await wait(200);await tab(p,'start');ok('Übersicht nennt Wünsche',/Brauche ich noch/.test(await txt(p))&&/4 Wünsche/.test(await txt(p)));
+  await p.reload();await p.waitForSelector('nav button');await wait(200);await tab(p,'start');ok('Übersicht nennt Wünsche',/jetzt ins Budget/.test(await txt(p))&&/4 Wünsche/.test(await txt(p)));
   await tab(p,'tx');await p.click('[data-a=mon][data-v="-1"]');t=await txt(p);ok('Mai: Ausgaben je Kategorie',/1\.304,00/.test(t)&&/Wohnen[\s\S]*77 %/.test(t)&&/Lebensmittel[\s\S]*16 %/.test(t)&&/Drogerie[\s\S]*8 %/.test(t)&&/696,00/.test(t),t);if(SH)await p.screenshot({path:SH+'w3.png',fullPage:true});
   await p.click('[data-a=cat][data-v=Lebensmittel]');t=await txt(p);ok('Kategorie einzeln',/204,00/.test(t)&&!/Vermietung/.test(t),t);await p.click('[data-a=mset][data-v="0"]');ok('Monat über Säule',/50,00/.test(await p.innerText('.num')));if(SH)await p.screenshot({path:SH+'w4.png',fullPage:true});
   await p.click('[data-a=cat]:not([data-v=x])');ok('zurück',/Wohnen/.test(await txt(p)));

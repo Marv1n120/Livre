@@ -1,0 +1,34 @@
+// Termine aus der Kalender-App (Lune) einrechnen. Start: node e2e/kalender.js
+const {chromium,dev:dev0,db}=require('./lib');let bad=0;const dev=(b,o={})=>dev0(b,{...o,bad:()=>bad++});
+const ok=(n,x,i)=>{if(!x)bad++;console.log(x?'ok    ':'FEHLER',n,x?'':i??'')},wait=ms=>new Promise(r=>setTimeout(r,ms)),tab=(p,t)=>p.click(`nav [data-v=${t}]`),txt=p=>p.innerText('#app');
+const T=new Date('2026-06-10T10:00:00');db.now=+T-36e5;
+// Wie in wuensche.js: Gehalt 2000 am 15., Miete 1000 am 1., 304 im Monat Alltag, Kontostand 500 am 10.6. Dazu 2 Kinobuchungen
+function file(){const L=['IBAN Auftragskonto;Buchungstag;Name Zahlungsbeteiligter;Verwendungszweck;Betrag;Saldo nach Buchung'];const a=(d,m,n,v)=>L.push(`DE1234;${String(d).padStart(2,'0')}.${String(m).padStart(2,'0')}.2026;${n};x;${v};500,00`);
+  a(10,6,'REWE','-50,00');a(1,6,'Vermietung Meyer','-1000,00');for(let m=5;m>=1;m--){a(20,m,'REWE','-204,00');a(15,m,'Firma AG','2000,00');a(9,m,'dm Drogerie','-100,00');if(m===5||m===3)a(8,m,'Cineplex Lingen','-18,00');a(1,m,'Vermietung Meyer','-1000,00')}return{name:'u.csv',mimeType:'text/csv',buffer:Buffer.from(L.join('\n'))}}
+const E=(id,t,s,o={},cal='c1')=>({id,cal_id:cal,deleted:false,data:{t,s,e:s,ad:s.length<11,...o}});
+const login=async(p,m='m@x.de',w='passwort1')=>{await tab(p,'konto');await p.fill('#em',m);await p.fill('#pw',w);await p.press('#pw','Enter');await wait(700)};
+(async()=>{const b=await chromium.launch(),SH=process.env.SHOT;try{
+ const p=await dev(b,{clock:T});await login(p);await p.setInputFiles('#csv',file());await wait(300);await tab(p,'konto');await p.click('[data-a=kal]');ok('ohne Kalender-Tabelle: Hinweis',/noch nicht eingerichtet/.test(await txt(p)));await tab(p,'start');ok('Übersicht ohne Termine: 500 frei',/500,00/.test(await p.innerText('.num')),await txt(p));
+ db.kal={u1:{kal_cals:[{id:'c1',name:'Mein Kalender'},{id:'c2',name:'Wir'}],kal_events:[E('a','Kino in Lingen <b>x</b>','2026-06-12T20:00',{loc:'Lingen'}),E('b','Shopping-Trip','2026-06-13'),E('c','Pizza essen 32,50 €','2026-06-14T19:00',{},'c2'),E('d','Zahnarzt','2026-06-11T09:00'),E('e','Kino alt','2026-05-02T20:00'),{...E('f','Kino gelöscht','2026-06-12'),deleted:true},
+  E('g','Café mit Oma','2026-06-03T15:00',{rr:{f:'w',i:1,wd:[2]},ex:['2026-06-17']}),E('h','Stadion','2026-01-31',{rr:{f:'m',i:1}}),E('i','Kino abgesagt','2026-06-12T18:00')]}};
+ await p.clock.setFixedTime(new Date(+T+12e4));await p.reload();await p.waitForSelector('nav button');await wait(900);let t=await txt(p);
+ // Kino: Median eigener Buchungen 18; Pizza 32,50 aus dem Titel; Café 10 (Mittwoch 10.6.); bis zum 15.6. = 60,50
+ ok('automatisch eingerechnet: 60,50, frei 439,50',/439,50/.test(await p.innerText('.num'))&&/3 Termine 60,50/.test(t.replace(/\s+/g,' ')),t);
+ ok('Quelle genannt, Shopping fragt nach Budget',/geschätzt aus deinen Buchungen/.test(t)&&/steht im Termin/.test(t)&&/Für Shopping-Trip fehlt noch ein Budget/.test(t)&&/Budget eintragen/.test(t),t);ok('Zahnarzt, Gelöschtes, Altes nicht dabei',!/Zahnarzt|gelöscht|Kino alt/.test(t));ok('kein fremdes HTML',await p.$$eval('#app b b',x=>x.length)===0&&/<b>x/.test(t));
+ if(SH)await p.screenshot({path:SH+'e1.png',fullPage:true});
+ await p.click('.li:has-text("Shopping")');ok('Vorschlag',/Vorschlag/.test(await p.innerText('#dlg')));if(SH)await p.screenshot({path:SH+'e2.png'});await p.fill('#ea','abc');await p.click('#ef .btn');ok('ungültiger Betrag',/Bitte gib/.test(await p.innerText('#ee')));await p.fill('#ea','80');await p.click('#ef .btn');ok('Budget 80 abgezogen',/359,50/.test(await p.innerText('.num')),await p.innerText('.num'));
+ await p.click('.li:has-text("Kino")');await p.fill('#ea','25');await p.selectOption('#es','g');await p.click('#ef .btn');ok('immer 25 bei Kino',/352,50/.test(await p.innerText('.num')),await p.innerText('.num'));
+ await p.click('.li:has-text("Café")');await p.click('[data-a=ev0]');ok('kostet nichts',/362,50/.test(await p.innerText('.num')),await p.innerText('.num'));
+ // Wünsche: 500 - 100 Puffer - 5 Tage Alltag - (25 + 80 + 32,50)
+ await tab(p,'wish');const pl=await p.innerText('.num');ok('Wünsche rechnen Termine mit (Alltag 10 am Tag, davon 2,96 schon Kino): 215,46',/215,46/.test(pl),pl);
+ await tab(p,'start');await p.click('section [data-a=kal]');t=await txt(p);ok('Alle Termine: Wiederholung mit Ausnahme, 31. übersprungen',/Zahnarzt/.test(t)&&/24\. Jun/.test(t)&&!/17\. Jun/.test(t)&&!/30\. Jun/.test(t)&&/31\. Jul/.test(t),t);if(SH)await p.screenshot({path:SH+'e3.png',fullPage:true});
+ await p.click('.sw:has-text("Wir")');await tab(p,'start');ok('Kalender Wir abgewählt',/395,00/.test(await p.innerText('.num')),await p.innerText('.num'));
+ await wait(1500);const q=await dev(b,{clock:new Date(+T+18e4),colorScheme:'dark'});await login(q);await wait(500);await tab(q,'start');ok('zweites Gerät: gleiche Beträge',/395,00/.test(await q.innerText('.num')),await txt(q));if(SH)await q.screenshot({path:SH+'e4.png',fullPage:true});
+ ok('im Kalender nichts geändert, Termine nicht in Fixum-Tabelle',!db.rows.some(r=>/Lingen|Zahnarzt|Oma/.test(JSON.stringify(r.data??'').replace(/Cineplex Lingen/g,'')))&&db.rows.some(r=>/^e\/b@/.test(r.k)));
+ db.off=1;await p.reload();await p.waitForSelector('nav button');await wait(400);ok('offline noch da',/395,00/.test(await p.innerText('.num')));db.off=0;
+ await tab(p,'konto');await p.click('[data-a=kal]');await p.click('.sw:has-text("Termine einrechnen")');await tab(p,'start');ok('abgeschaltet: 500',/500,00/.test(await p.innerText('.num')));await tab(p,'konto');await p.click('[data-a=kal]');await p.click('.sw:has-text("Termine einrechnen")');await wait(500);await tab(p,'start');ok('wieder an',/395,00/.test(await p.innerText('.num')),await txt(p));
+ ok('Flächen: Farben gestuft',await p.$$eval('.tm button',x=>new Set(x.map(y=>getComputedStyle(y).backgroundColor)).size)>1);await p.click('.tm button:has-text("Wohnen")');ok('Fläche öffnet Kategorie',/für Wohnen 1\.000,00/.test((await txt(p)).replace(/\s+/g,' ')),await txt(p));await p.click('[data-a=cat]:not([data-v])').catch(()=>p.click('[data-a=cat][data-v=""]'));await p.click('.tm button:has-text("Weitere")');ok('Weitere bleibt bei allen',/Wofür/.test(await txt(p)));await tab(p,'start');
+ for(const w of[320,390,900]){await p.setViewportSize({width:w,height:800});for(const v of['start','kal']){v==='kal'?await p.click('section [data-a=kal]'):await tab(p,v);if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))ok('Breite '+w+v,false)}}
+ await tab(p,'konto');await p.click('[data-a=outask]');await p.click('[data-v=weg]');await wait(300);await tab(p,'start');ok('Abmelden entfernt Termine',!/Kino|Shopping/.test(await txt(p)));
+ await login(p,'l@x.de','passwort2');await tab(p,'start');ok('anderes Konto sieht keine Termine',!/Kino|Shopping/.test(await txt(p)));
+ }catch(e){bad++;console.log(e)}console.log(bad?bad+' Fehler':'Alles in Ordnung');await b.close();process.exit(bad?1:0)})();
