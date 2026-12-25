@@ -1,4 +1,4 @@
--- Fixum: Tabelle für den Abgleich zwischen Geräten.
+-- Livre: Tabelle für den Abgleich zwischen Geräten.
 -- Läuft im selben Supabase-Projekt wie armoire und Lumi (ein Konto für alle drei Apps).
 -- Alles heißt fixum_…, an armoire und Lumi ändert sich nichts. Darf mehrfach ausgeführt werden.
 

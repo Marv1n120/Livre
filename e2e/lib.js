@@ -1,4 +1,4 @@
-// Gemeinsame Testumgebung: liefert Fixum von der Platte aus, Supabase als Attrappe
+// Gemeinsame Testumgebung: liefert Livre von der Platte aus, Supabase als Attrappe
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');const R=path.join(__dirname,'..');
 const TY={html:'text/html',js:'text/javascript',json:'application/json',png:'image/png',woff2:'font/woff2'};
 const db={users:{'m@x.de':{pw:'passwort1',id:'u1'},'l@x.de':{pw:'passwort2',id:'u2'}},rows:[],off:0,none:0};let tk=0;const tick=()=>new Date(tk=Math.max(tk+1,db.now||Date.now())).toISOString();

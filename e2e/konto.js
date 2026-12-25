@@ -8,8 +8,8 @@ const load=async(p,f)=>{await tab(p,'konto');await p.setInputFiles('#csv',f);awa
 const login=async(p,e,w)=>{await tab(p,'konto');await p.fill('#em',e);await p.fill('#pw',w);await p.press('#pw','Enter');await wait(500)};
 const fix=async p=>{await tab(p,'fix');return p.$$eval('.li b',x=>x.map(y=>y.textContent))};const count=()=>db.rows.filter(x=>x.u==='u1'&&/^m/.test(x.k)&&!x.deleted).flatMap(x=>x.data).length;
 (async()=>{const b=await chromium.launch(),shot=process.env.SHOT;
-  const a=await dev(b);ok('leerer Start',/Noch keine Umsätze/.test(await a.innerText('#app')));if(shot)await a.screenshot({path:shot+'k1.png'});
-  await a.click('[data-a=demo]');ok('Beispiel',/kannst du noch[\s\S]*Wohnen/.test(await a.innerText('#app')));await a.click('[data-a=demoaus]');ok('Beispiel nicht gespeichert',/Noch keine/.test(await a.innerText('#app')));
+  const a=await dev(b);ok('leerer Start',/normalen Konto/.test(await a.innerText('#app')));if(shot)await a.screenshot({path:shot+'k1.png'});
+  await a.click('[data-a=demo]');ok('Beispiel',/kannst du noch[\s\S]*Wohnen/.test(await a.innerText('#app')));await a.click('[data-a=demoaus]');ok('Beispiel nicht gespeichert',/normalen Konto/.test(await a.innerText('#app')));
   await login(a,'m@x.de','falsch');ok('falsches Passwort',/stimmt nicht/.test(await a.innerText('#acct')));if(shot)await a.screenshot({path:shot+'k2.png',fullPage:true});
   await a.click('[data-v=new]');await a.fill('#pw','passwort9');await a.click('#af .btn');await wait(200);ok('Konto gibt es schon (Lumi/armoire)',/schon ein Konto/.test(await a.innerText('#acct')));
   await load(a,file([1,2,3,4]));ok('ohne Konto geladen',(await fix(a)).length===2);ok('nichts übertragen',!db.rows.length);
@@ -23,7 +23,7 @@ const fix=async p=>{await tab(p,'fix');return p.$$eval('.li b',x=>x.map(y=>y.tex
   await tab(c,'fix');await c.click('[data-a=new]');await c.fill('#nn','Garage');await c.fill('#na','35');await c.click('#nf .btn');await wait(1700);await tab(a,'konto');await a.click('[data-a=sync]');await wait(500);ok('eigene Kosten auf anderem Gerät',(await fix(a)).includes('Garage'));
   const n=db.rows.length,t=db.rows.map(x=>x.updated_at).join();for(const p of[a,c,a]){await tab(p,'konto');await p.click('[data-a=sync]');await wait(300)}ok('Ruhe nach Abgleich',t===db.rows.map(x=>x.updated_at).join());
   db.none=1;await a.click('[data-a=sync]');await wait(400);ok('Hinweis ohne Tabelle',/noch nicht eingerichtet/.test(await a.innerText('#acct')));db.none=0;await a.click('[data-a=sync]');await wait(400);
-  await a.click('[data-a=outask]');if(shot)await a.screenshot({path:shot+'k4.png'});await a.click('[data-v=weg]');await wait(300);await tab(a,'start');ok('Abmelden entfernt lokal',/Noch keine/.test(await a.innerText('#app')));ok('Cloud bleibt',count()===22);
+  await a.click('[data-a=outask]');if(shot)await a.screenshot({path:shot+'k4.png'});await a.click('[data-v=weg]');await wait(300);await tab(a,'start');ok('Abmelden entfernt lokal',/normalen Konto/.test(await a.innerText('#app')));ok('Cloud bleibt',count()===22);
   await login(a,'l@x.de','passwort2');await tab(a,'start');ok('anderes Konto sieht nichts',/Noch keine/.test(await a.innerText('#app')));
   await load(a,file([1,2,3]));await wait(1500);await tab(a,'konto');await a.click('[data-a=outask]');await a.click('[data-a=out]:not([data-v])');await wait(300);
   await login(a,'m@x.de','passwort1');await wait(500);ok('Kontowechsel: Daten nicht vermischt',(await fix(a)).includes('Garage')&&count()===22);

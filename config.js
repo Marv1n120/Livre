@@ -1,4 +1,4 @@
-/* Fixum nutzt dasselbe Supabase-Projekt wie armoire und Lumi: ein Konto für alle drei Apps.
+/* Livre nutzt dasselbe Supabase-Projekt wie armoire und Lumi: ein Konto für alle drei Apps.
    Dieser Schlüssel darf öffentlich sein. Den geheimen Schlüssel ("secret" / "service_role") NIE hier eintragen. */
 window.FIXUM_CONFIG = {
   supabaseUrl: "https://oguqbnggfoddmdeeyiym.supabase.co",
