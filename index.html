@@ -5,12 +5,12 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Livre">
 <meta name="theme-color" content="#14289a" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1a2b8f" media="(prefers-color-scheme: dark)">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 @font-face{font-family:"Figtree";src:url(fonts/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1022);--card:light-dark(#fff,#10152c);--ink:light-dark(#0d1648,#eef1ff);--mut:light-dark(#4a5379,#adb6dc);--line:light-dark(#d7defb,#2a3259);--soft:light-dark(#e9edfd,#1b2245);--em:light-dark(#2f49d1,#a3b3ff);--deep:light-dark(#14289a,#1a2b8f);--hl:light-dark(#cdd6fa,#2d3c8c)}
+:root{color-scheme:light dark;--sb:max(0px,env(safe-area-inset-bottom,0px) - 12px);--bg:light-dark(#fff,#0c1022);--card:light-dark(#fff,#10152c);--ink:light-dark(#0d1648,#eef1ff);--mut:light-dark(#4a5379,#adb6dc);--line:light-dark(#d7defb,#2a3259);--soft:light-dark(#e9edfd,#1b2245);--em:light-dark(#2f49d1,#a3b3ff);--deep:light-dark(#14289a,#1a2b8f);--hl:light-dark(#cdd6fa,#2d3c8c)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "Figtree",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px;font-weight:400}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "Figtree",system-ui,sans-serif;overflow-x:clip;padding:0 env(safe-area-inset-right,0px) calc(59px + var(--sb)) env(safe-area-inset-left,0px);font-weight:400}
 h1,h2,p{margin:0}h1{font-size:22px;line-height:1.2;font-weight:700;letter-spacing:-.01em}h2{font-size:16px;font-weight:600}
 main{max-width:600px;margin:0 auto}
 /* Abschnitte über die volle Breite, jeder beginnt mit einem Satz */
@@ -30,7 +30,7 @@ main>section{padding:26px 20px;background:var(--card)}main>section.t{background:
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.mut{color:var(--mut)}.sm{font-size:14px}
 button,select,input,.file{font:inherit;color:inherit}button{cursor:pointer}
 .li{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:6px 0;min-height:44px}
-.li.c{grid-template-columns:minmax(0,1fr) auto}.l0>:first-child{border-top:0}.li small{display:block}.l0{margin-top:8px}.ask{color:var(--em);font-weight:600}
+.li.c{grid-template-columns:minmax(0,1fr) auto}.l0>:first-child{border-top:0}.menu{padding-top:10px!important;padding-bottom:10px!important}.menu .li{min-height:52px}.menu .li:first-child{border-top:0}.menu .li::after{content:"";width:8px;height:8px;border:solid var(--mut);border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:3px}.li small{display:block}.l0{margin-top:8px}.ask{color:var(--em);font-weight:600}
 .li .d{font-size:14px;color:var(--mut);white-space:nowrap}.li b{font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.li .a{white-space:nowrap;text-align:right}.li small{font-size:13px;color:var(--mut)}
 .in{color:var(--em)}.seg{display:flex;background:var(--soft);border-radius:9px;padding:3px;margin:10px 0}.seg button{flex:1;border:0;background:none;border-radius:7px;min-height:40px;font-weight:500}.seg [aria-pressed=true]{background:var(--card);font-weight:600}.err{border-left:0;background:var(--soft);border-radius:9px;padding:10px 12px;margin-top:12px;font-size:14px}.w{width:100%}h3{font-size:15px;margin:16px 0 4px}.gh{color:var(--mut);font-weight:500;font-size:13px;padding:10px 0 2px;border-top:1px solid var(--line)}.gh:first-child{border:0}.gh+.li{border-top:0}
 .m{display:grid;grid-template-columns:minmax(0,1fr) 72px 84px;gap:10px;align-items:center;width:100%;background:none;border:0;border-top:1px solid var(--line);min-height:44px;padding:4px 0;text-align:left}.m:first-child{border-top:0}.m span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.m i{height:4px;border-radius:2px;background:var(--em);display:block;min-width:2px}.m em{font-style:normal;text-align:right;white-space:nowrap}
@@ -38,7 +38,7 @@ button,select,input,.file{font:inherit;color:inherit}button{cursor:pointer}
 .file input{position:absolute;opacity:0;width:1px;height:1px}.file:focus-within,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--em);outline-offset:1px}
 input:not([type=file]),select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:9px;background:var(--card);padding:6px 12px;font-size:16px}
 label{display:block;font-weight:500;font-size:14px;margin-top:12px}label input,label select{margin-top:4px;font-weight:400}
-nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));z-index:5}
+nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:4px 6px calc(4px + var(--sb));z-index:5}
 nav button{flex:1;max-width:150px;background:none;border:0;min-height:50px;font-size:13px;font-weight:500;color:var(--mut);padding:2px}nav svg{display:block;margin:0 auto 1px}nav [aria-current]{color:var(--em);font-weight:700}
 svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .mon{display:flex;align-items:center}.mon button{width:44px;height:44px;border:0;background:none;display:grid;place-items:center}.mon button:disabled{opacity:.25}.mon b{font-weight:600}
@@ -272,7 +272,7 @@ konto(){return `<section style="padding-bottom:0"><h1>Konto</h1></section><secti
   <section class="t"><h2>Umsätze als Datei laden</h2><ol class="sm"><li>Online-Banking im Browser öffnen und zu den Umsätzen gehen.</li><li>Möglichst langen Zeitraum wählen, am besten ein Jahr.</li><li>Über Export oder Download als CSV speichern.</li><li>Die Datei hier auswählen.</li></ol>
   <div class="bs">${pick}</div><p class="mut sm" style="margin-top:12px">Beim nächsten Mal lädst du einfach eine neue Datei dazu. Doppelte Buchungen erkennt Livre.</p></section>
   <section><h2>Kalender</h2><p class="mut sm" style="margin-top:4px">${P.koff?'Termine werden nicht eingerechnet.':K.st==='ok'?`Verbunden mit ${K.cals.length} ${K.cals.length===1?'Kalender':'Kalendern'}. Kino, Essen gehen oder ein Shopping-Trip werden von selbst eingerechnet.`:'Mit demselben Konto wie in der Kalender-App werden deine Termine von selbst eingerechnet.'}</p>${more('kal','','Termine und Kalender')}</section>
-  <section class="t">${hasAny()?'<button class="li c" data-a="export"><b>Meine Daten herunterladen</b></button><button class="li c" data-a="delask"><b>Finanzdaten löschen</b></button>':''}<button class="li c" data-a="tab" data-v="legal"><b>Datenschutz und Impressum</b></button></section>`},
+  <section class="t menu">${hasAny()?'<button class="li c" data-a="export"><b>Meine Daten herunterladen</b></button><button class="li c" data-a="delask"><b>Finanzdaten löschen</b></button>':''}<button class="li c" data-a="tab" data-v="legal"><b>Datenschutz und Impressum</b></button></section>`},
 legal(){const L=CFG.legal||{};return `<section class="sm"><div class="top"><h1>Datenschutz</h1>${more('tab','konto','Zurück')}</div>
   <h3>Verantwortlich und Impressum</h3><p>${[L.name,L.strasse,L.ort,L.mail].filter(Boolean).map(esc).join('<br>')||'Angaben folgen'}</p>
   <h3>Welche Daten</h3><p>Livre speichert die Umsätze, die du aus einer Datei oder von deiner Bank lädst (Datum, Name, Verwendungszweck, Betrag), den Kontostand mit den letzten vier Zeichen der Kontonummer und deine eigenen Einträge und Wünsche. Die Auswertung läuft auf deinem Gerät.</p>
