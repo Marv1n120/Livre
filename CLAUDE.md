@@ -10,7 +10,8 @@ Besitzer: Marvin. Sprache der App und aller Antworten: Deutsch, keine Emojis. Mo
 - CSV-Import `csv`/`read`, `merge` verhindert doppelte Buchungen.
 
 ## Name
-Seit 25.12.2026 heißt die App Livre (vorher Fixum, Marvins Wahl). Intern bleibt `fixum` (Tabelle `fixum_records`, IndexedDB, storageKey `fixum-auth`, Codes `FIXUM-S1`/`FIXUM-P1`), nicht umbenennen: sonst gehen Daten und Anmeldung verloren. Das Repo benennt Marvin selbst um (SETUP.md).
+Seit 25.12.2026 heißt die App Livre (vorher Fixum, Marvins Wahl). Intern bleibt `fixum` (Tabelle `fixum_records`, IndexedDB, storageKey `fixum-auth`, Codes `FIXUM-S1`/`FIXUM-P1`), nicht umbenennen: sonst gehen Daten und Anmeldung verloren. 
+App-Icon (26.12.2026, Marvins Wahl): geschwungenes L als Band, vorne weiß, hinten hellblau #8e9ff0 mit Schatten an der Kreuzung, auf #14289a. Adresse: https://livre-app.github.io/ (GitHub-Organisation livre-app).
 
 ## Mehrere Personen und Banken (25.12.2026)
 Marvins Freundin nutzt die App mit ihrem eigenen Konto: keine Texte nur für Marvin oder seine Bank. Abgemeldet zeigt jede leere Ansicht Anmelden / Neues Konto (`acc`). `csv` kennt Volksbank, Sparkasse, DKB, ING, comdirect, Postbank, N26, Revolut (Formate nachgebaut, nicht mit echten Dateien geprüft: `node e2e/banken.js`). Ohne Saldo in der Datei: "Kontostand eintragen" (`set.man` {b,d}, spätere Buchungen werden dazugerechnet; Salden aus der Datei gehen vor). Vorgemerkte Umsätze werden übersprungen. Die Preissuche-Seite ist privat, bis Marvin sie selbst teilt.
