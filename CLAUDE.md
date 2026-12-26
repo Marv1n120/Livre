@@ -8,6 +8,7 @@ Besitzer: Marvin. Sprache der App und aller Antworten: Deutsch, keine Emojis. Mo
 - `D` = gespeicherter Stand (IndexedDB "fixum"): `m` (Umsätze je Monat "JJJJ-MM"), `set` (cat, hide, own, bals). `P` zeigt auf `D.set` oder die Beispieldaten (`DEMO`, nie gespeichert).
 - `detect` erkennt regelmäßige Zahlungen über Abstände und Beträge, `CAT` ordnet Kategorien zu (erste passende Regel gewinnt; kurze Namen mit `\b` absichern, "ewe" steckt in "REWE").
 - Import `read(Dateien)` → `lies`: CSV (`csv`, `merge` verhindert doppelte Buchungen) oder Kontoauszug als PDF (26.12.2026): `pdfZ` holt die Zeilen mit pdf.js (`vendor/pdf/`, 4.10.38 legacy, Apache 2.0, erst beim ersten PDF geladen), `auszug` liest den Aufbau der Volksbanken und Raiffeisenbanken (Atruvia). Alter Stand plus alle Buchungen muss genau den neuen Stand ergeben, sonst wird nichts übernommen. Ab dem ersten PDF (`set.pdf`) vergleicht auch die CSV über `fill` nach Tag und Betrag. An einem echten Auszug geprüft; Test `node e2e/pdf.js` mit erfundenen Daten. Echte Auszüge nie ins Projekt.
+- Mehrere Dateien auf einmal in beliebiger Reihenfolge. Zeitraum je Datei (Auszug: alter bis neuer Kontostand, CSV: erste bis letzte Buchung, Bankabruf) in `set.zr` (`zrAdd`), Anzeige "Geladene Monate" unter Konto (`monate`, `monV`: ganz, nur teilweise, fehlt). Bewusst ohne KI: das Datum steht im Auszug.
 - Sind die Umsätze über 20 Tage alt, nennt die Übersicht den letzten Stand statt "kannst du noch ausgeben".
 
 ## Name
