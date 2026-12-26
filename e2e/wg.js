@@ -1,0 +1,28 @@
+// Weihnachtsgeld: erkennen, ankreuzen, Vorschau. Start: node e2e/wg.js
+const {chromium,dev:dev0,db}=require('./lib');let bad=0;const dev=(b,o={})=>dev0(b,{...o,bad:()=>bad++}),ok=(n,x)=>{if(!x)bad++;console.log(x?'ok    ':'FEHLER',n)},wait=ms=>new Promise(r=>setTimeout(r,ms));
+const file=(g,name='Stadtwerk Test',zw='GEHALT')=>({name:'u.csv',mimeType:'text/csv',buffer:Buffer.from(['IBAN Auftragskonto;Buchungstag;Name Zahlungsbeteiligter;Verwendungszweck;Betrag;Saldo nach Buchung',...g.flatMap(([d,a,z])=>[`DE001234;${d};${name};${z||zw};${a};1000,00`,`DE001234;${d.replace(/^../,'03')};Vermietung;Miete;-500,00;900,00`,`DE001234;${d.replace(/^../,'20')};Onkel;Kindergeld;259,00;900,00`]).reverse()].join('\n'))});
+const lade=async(p,f)=>{await p.click('nav [data-v=konto]');await p.setInputFiles('#csv',f);await wait(500)},T=async(p,t)=>{await p.click(`nav [data-v=${t}]`);return(await p.innerText('#app')).replace(/\u00a0/g,' ')};
+const wid=()=>db.rows.find(x=>x.k==='wid')?.data;
+(async()=>{const b=await chromium.launch(),shot=process.env.SHOT,uhr=new Date(2026,10,29,12);
+  const p=await dev(b,{clock:uhr});const G=[['26.08.2026','2000,00'],['26.09.2026','2000,00'],['26.10.2026','2010,00'],['26.11.2026','3510,00']];
+  await lade(p,file(G));let t=await T(p,'start');ok('Übersicht fragt nach',/1\.500,00 €\s*mehr Gehalt als im Oktober\. War das Weihnachtsgeld\?/.test(t));if(shot)await p.screenshot({path:shot+'wg1.png'});
+  await p.click('[data-a=wgy]');ok('Meldung mit Betrag',/1\.500,00/.test(await p.innerText('#msg')));t=await T(p,'start');ok('Frage weg',!/War das/.test(t));
+  t=await T(p,'tx');ok('Ausgaben: angekreuzt und berechnet',await p.isChecked('[data-wg]')&&/Weihnachtsgeld: 1\.500,00 €[\s\S]*Unterschied zum Oktober/.test(t));if(shot)await p.screenshot({path:shot+'wg2.png',fullPage:true});
+  await p.click('[data-a=wga]');await p.fill('#ga','1200');await p.click('#gf .btn');t=(await p.innerText('#app')).replace(/\u00a0/g,' ');ok('selbst eingetragen',/Weihnachtsgeld: 1\.200,00 €[\s\S]*Von dir eingetragen/.test(t));
+  await p.click('[data-a=wga]');await p.fill('#ga','');await p.click('#gf .btn');ok('leer = wieder berechnet',/1\.500,00/.test(await p.innerText('.note')));
+  await p.click('[data-wg]');ok('Haken weg',!(await p.isChecked('[data-wg]'))&&await p.locator('.note').count()===0);await p.click('[data-wg]');
+  // Vorschau: Wunsch für 9.000 € darf nicht mit 3.510 € im Monat gerechnet werden
+  const q=await dev(b,{clock:uhr});await lade(q,file(G));const fern=async()=>{await q.click('nav [data-v=wish]');if(!await q.locator('.w1').count()){await q.fill('#wn','Auto 9000 €');await q.press('#wn','Enter');await wait(200)}return q.innerText('.w1 small')};
+  const vor=await fern();await T(q,'start');await q.click('[data-a=wgy]');const nach=await fern();ok('Vorschau rechnet mit normalem Gehalt: '+vor+' / '+nach,vor!==nach);
+  await q.click('nav [data-v=fix]');ok('Einnahmen ohne Extra',/%/.test(await q.innerText('#app')));
+  // Dezember danach: Vergleich überspringt den angekreuzten November
+  const r=await dev(b,{clock:new Date(2026,11,28,12)});await lade(r,file([...G,['26.12.2026','2010,00']]));t=await T(r,'start');ok('Dezember normal: keine Frage',!/War das/.test(t));
+  await r.click('nav [data-v=tx]');await r.click('[data-a=mon][data-v="-1"]');await r.click('[data-wg]');ok('November nachträglich',/1\.500,00/.test(await r.innerText('.note')));await r.click('[data-a=mon][data-v="1"]');ok('Dezember vergleicht mit Oktober',/genauso viel wie im Oktober/.test(await r.innerText('#app')));
+  // eigene Buchung vom selben Absender, Nein, fehlender Vormonat, kein Unterschied, noch kein Gehalt
+  const s=await dev(b,{clock:uhr});await lade(s,file([['26.09.2026','2000,00'],['26.10.2026','2000,00'],['26.11.2026','2000,00'],['27.11.2026','800,00','Jahressonderzahlung']]));t=await T(s,'start');ok('extra Buchung erkannt',/800,00 €\s*mehr Gehalt/.test(t));await s.click('[data-a=wgn]');t=await T(s,'start');ok('Nein wird gemerkt',!/War das/.test(t));
+  const u=await dev(b,{clock:uhr,viewport:{width:320,height:700}});await lade(u,file([['26.11.2026','3510,00']]));await u.click('nav [data-v=tx]');await u.click('[data-wg]');ok('Vormonat fehlt: Hinweis',/fehlt das Gehalt vom Oktober/.test(await u.innerText('.note')));ok('320 px',!await u.evaluate(()=>document.documentElement.scrollWidth>innerWidth));await lade(u,file([['26.10.2026','2010,00']]));await u.click('nav [data-v=tx]');ok('nach dem Laden berechnet',/1\.500,00/.test(await u.innerText('.note')));
+  const v=await dev(b,{clock:new Date(2026,11,10,12)});await lade(v,file([['26.09.2026','2000,00'],['26.10.2026','2000,00'],['26.11.2026','2000,00'],['05.12.2026','60,00','Erstattung']]));await v.click('nav [data-v=tx]');await v.click('[data-wg]');ok('Gehalt noch nicht da',/Sobald das Gehalt geladen ist/.test(await v.innerText('.note')));
+  const w=await dev(b,{clock:new Date(2026,6,29,12)});await lade(w,file([['26.05.2026','2000,00'],['26.06.2026','2000,00'],['26.07.2026','2000,00']]));t=await T(w,'tx');ok('im Sommer nichts davon',!/Weihnachtsgeld/.test(t));
+  // Konto: auf dem zweiten Gerät da
+  await p.click('nav [data-v=konto]');await p.fill('#em','m@x.de');await p.fill('#pw','passwort1');await p.press('#pw','Enter');await wait(1500);const z=await dev(b,{clock:uhr});await z.click('nav [data-v=konto]');await z.fill('#em','m@x.de');await z.fill('#pw','passwort1');await z.press('#pw','Enter');await wait(1200);await z.click('nav [data-v=tx]');ok('zweites Gerät',await z.isChecked('[data-wg]'));
+  console.log(bad?bad+' Fehler':'Alles in Ordnung');await b.close();process.exit(bad?1:0)})().catch(e=>{console.log(e);process.exit(1)});

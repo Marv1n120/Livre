@@ -30,6 +30,9 @@ Ein Konto für armoire, Lumi, Lune (Kalender) und Livre: gleiches Supabase-Proje
 - idealo hat keine frei nutzbare Schnittstelle und sperrt Abrufe: darum nur Link "Bei idealo vergleichen" und die Claude-Suche, nicht auslesen. Im Hintergrund (App zu) wird nichts geprüft, keine Mitteilungen.
 - Tab "Ausgaben" (vorher Umsätze): 12 Monate als Säulen, Eingenommen/Übrig, alle Kategorien mit Anteil, Kategorie antippen = wo bezahlt und jede Buchung.
 
+## Weihnachtsgeld (26.12.2026)
+Ankreuzen unter Ausgaben (November, Dezember oder wenn deutlich mehr kam), Nachfrage auf der Übersicht ab 10 % mehr (`wgQ`). `lohn()` erkennt das Gehalt, `wgOf(M)` rechnet Gehalt minus Vormonat (angekreuzte und fehlende Monate werden übersprungen, bis 3 zurück). Gespeichert in `set.wg["JJJJ-MM"]` = {} oder {a: selbst eingetragen}, `set.wgn` = Nein. `ohneWg()` nimmt das Extra aus der Gehaltserkennung, sonst rechnet die Vorschau jeden Monat mit zu viel. Rechnung auf dem Gerät, ohne KI. Test `node e2e/wg.js`.
+
 ## Kalender (25.12.2026)
 Marvins Kalender-App (Lune, Repo Marv1n120/Notify) nutzt dasselbe Konto. Livre liest nur: `kalPull` nach dem Abgleich (höchstens jede Minute) aus `kal_cals` und `kal_events` (RLS: nur Kalender, in denen man Mitglied ist), gekürzt in IndexedDB-Key `kal` (`KAL`, `K` zeigt auf KAL oder Beispiel). An Lune wurde nichts geändert; Datenform dort: `data = {t, ad, s, e, rr {f,i,wd,u}, ex, loc}`, `occ` hier muss zu `occOf` dort passen.
 - `evs(von, bis)` liefert Termine mit Kosten. Reihenfolge: eigener Betrag für den Termin (`D.e['<id>@<Tag>']`), Betrag im Titel ("Kino 25 €"), abgesagt = 0, üblicher Betrag (`D.e[<Regel>|'t:<titel>']`), Regel `ER` (Kino, Café, Essen gehen …: Median eigener Buchungen ab 2, sonst Schätzung). Shopping, Reise, Konzert, Geburtstag fragen erst nach einem Budget (Vorschlag, nicht eingerechnet). Beträge synchron als `e/<key>` in `fixum_records`, nie in Lune (gemeinsame Kalender).
@@ -45,7 +48,7 @@ Enable Banking, nur lesen, kostenlos im eingeschränkten Modus ("Activate by lin
 - Offen: nicht mit der echten Bank geprüft (Auswahl in der Liste, Format der Verwendungszwecke, Rückkehr auf dem iPhone).
 
 ## Test
-`node e2e/konto.js`, `node e2e/bank.js`, `node e2e/pdf.js`, `npx deno run -A supabase/functions/bank/test.ts` (Server-Funktion gegen nachgebautes Enable Banking), `node e2e/kalender.js`, `node e2e/banken.js` und `node e2e/wuensche.js` (Playwright, Supabase-Attrappe, gemeinsame Umgebung `e2e/lib.js`; mit `SUCHE=<pfad>` wird auch die Claude-Seite geprüft). Echte Internetsuche und echte Shops sind nicht getestet. `setup.sql` und `bank.sql` gegen Postgres 16 geprüft.
+`node e2e/konto.js`, `node e2e/bank.js`, `node e2e/pdf.js`, `node e2e/wg.js`, `npx deno run -A supabase/functions/bank/test.ts` (Server-Funktion gegen nachgebautes Enable Banking), `node e2e/kalender.js`, `node e2e/banken.js` und `node e2e/wuensche.js` (Playwright, Supabase-Attrappe, gemeinsame Umgebung `e2e/lib.js`; mit `SUCHE=<pfad>` wird auch die Claude-Seite geprüft). Echte Internetsuche und echte Shops sind nicht getestet. `setup.sql` und `bank.sql` gegen Postgres 16 geprüft.
 
 ## Widgets mit Scriptable (26.12.2026)
 - App: Nach jedem erfolgreichen Abgleich (`cSync` → `widPush`) schreibt Livre eine kurze Zusammenfassung als Eintrag `k = 'wid'` in `fixum_records` (`widSum`: upto, bal, free bis zum Gehalt wie auf der Übersicht, until, pay, mon, out = Ausgaben dieses Monats ohne Fixkosten, vor = Vormonat bis zum gleichen Tag, vorAll, all, inc, top 5 Kategorien, fix = nächste 5 Fixkosten, last = letzte 8 Ausgaben). Nur bei Änderung (Hash in localStorage `livre-wid`). Der Abgleich überspringt `wid` beim Holen. Nicht im Beispielmodus.
