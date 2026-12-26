@@ -18,4 +18,4 @@
    c. Bei der Anwendung "Activate by linking accounts" und das eigene Bankkonto verknüpfen.
    d. In Livre: Konto › Einrichten › Schlüsseldatei wählen, dann die Bank auswählen und bestätigen.
 
-Bankdateien (CSV) nie in dieses Projekt hochladen, es ist öffentlich.
+Bankdateien (CSV, PDF) nie in dieses Projekt hochladen, es ist öffentlich.

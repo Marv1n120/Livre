@@ -7,7 +7,8 @@ Besitzer: Marvin. Sprache der App und aller Antworten: Deutsch, keine Emojis. Mo
 - Design (25.12.2026, Marvin wählte "Mischung aus 2 (Flächen) und 4 (In Sätzen)" vom Board Artifact PnfDL7BZEfFzwax3v3JDx8): Figtree, ein Blau in Abstufungen, Abschnitte über die volle Breite abwechselnd weiß und `--soft` (`section.t`), jeder beginnt mit einem Satz (`.say`, Zahl hervorgehoben `.x`/`.num`), Kopf `.hero` dunkelblau. Flächen `tiles()` (Größe = Betrag, unter 5 % in "Weitere"), Verlauf gegen Vormonat `verlauf()`. Termine in der Leiste apricot, sonst keine zweite Farbe. Weiter gilt: nichts Riesiges, nichts Buntes.
 - `D` = gespeicherter Stand (IndexedDB "fixum"): `m` (Umsätze je Monat "JJJJ-MM"), `set` (cat, hide, own, bals). `P` zeigt auf `D.set` oder die Beispieldaten (`DEMO`, nie gespeichert).
 - `detect` erkennt regelmäßige Zahlungen über Abstände und Beträge, `CAT` ordnet Kategorien zu (erste passende Regel gewinnt; kurze Namen mit `\b` absichern, "ewe" steckt in "REWE").
-- CSV-Import `csv`/`read`, `merge` verhindert doppelte Buchungen.
+- Import `read(Dateien)` → `lies`: CSV (`csv`, `merge` verhindert doppelte Buchungen) oder Kontoauszug als PDF (26.12.2026): `pdfZ` holt die Zeilen mit pdf.js (`vendor/pdf/`, 4.10.38 legacy, Apache 2.0, erst beim ersten PDF geladen), `auszug` liest den Aufbau der Volksbanken und Raiffeisenbanken (Atruvia). Alter Stand plus alle Buchungen muss genau den neuen Stand ergeben, sonst wird nichts übernommen. Ab dem ersten PDF (`set.pdf`) vergleicht auch die CSV über `fill` nach Tag und Betrag. An einem echten Auszug geprüft; Test `node e2e/pdf.js` mit erfundenen Daten. Echte Auszüge nie ins Projekt.
+- Sind die Umsätze über 20 Tage alt, nennt die Übersicht den letzten Stand statt "kannst du noch ausgeben".
 
 ## Name
 Seit 25.12.2026 heißt die App Livre (vorher Fixum, Marvins Wahl). Intern bleibt `fixum` (Tabelle `fixum_records`, IndexedDB, storageKey `fixum-auth`, Codes `FIXUM-S1`/`FIXUM-P1`), nicht umbenennen: sonst gehen Daten und Anmeldung verloren. 
@@ -43,4 +44,4 @@ Enable Banking, nur lesen, kostenlos im eingeschränkten Modus ("Activate by lin
 - Offen: nicht mit der echten Bank geprüft (Auswahl in der Liste, Format der Verwendungszwecke, Rückkehr auf dem iPhone).
 
 ## Test
-`node e2e/konto.js`, `node e2e/bank.js`, `npx deno run -A supabase/functions/bank/test.ts` (Server-Funktion gegen nachgebautes Enable Banking), `node e2e/kalender.js`, `node e2e/banken.js` und `node e2e/wuensche.js` (Playwright, Supabase-Attrappe, gemeinsame Umgebung `e2e/lib.js`; mit `SUCHE=<pfad>` wird auch die Claude-Seite geprüft). Echte Internetsuche und echte Shops sind nicht getestet. `setup.sql` und `bank.sql` gegen Postgres 16 geprüft.
+`node e2e/konto.js`, `node e2e/bank.js`, `node e2e/pdf.js`, `npx deno run -A supabase/functions/bank/test.ts` (Server-Funktion gegen nachgebautes Enable Banking), `node e2e/kalender.js`, `node e2e/banken.js` und `node e2e/wuensche.js` (Playwright, Supabase-Attrappe, gemeinsame Umgebung `e2e/lib.js`; mit `SUCHE=<pfad>` wird auch die Claude-Seite geprüft). Echte Internetsuche und echte Shops sind nicht getestet. `setup.sql` und `bank.sql` gegen Postgres 16 geprüft.
