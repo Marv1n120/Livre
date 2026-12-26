@@ -44,3 +44,7 @@ Enable Banking, nur lesen, kostenlos im eingeschränkten Modus ("Activate by lin
 
 ## Test
 `node e2e/konto.js`, `node e2e/bank.js`, `npx deno run -A supabase/functions/bank/test.ts` (Server-Funktion gegen nachgebautes Enable Banking), `node e2e/kalender.js`, `node e2e/banken.js` und `node e2e/wuensche.js` (Playwright, Supabase-Attrappe, gemeinsame Umgebung `e2e/lib.js`; mit `SUCHE=<pfad>` wird auch die Claude-Seite geprüft). Echte Internetsuche und echte Shops sind nicht getestet. `setup.sql` und `bank.sql` gegen Postgres 16 geprüft.
+
+## Widgets mit Scriptable (26.12.2026)
+- App: Nach jedem erfolgreichen Abgleich (`cSync` → `widPush`) schreibt Livre eine kurze Zusammenfassung als Eintrag `k = 'wid'` in `fixum_records` (`widSum`: upto, bal, free bis zum Gehalt wie auf der Übersicht, until, pay, mon, out = Ausgaben dieses Monats ohne Fixkosten, vor = Vormonat bis zum gleichen Tag, vorAll, all, inc, top 5 Kategorien, fix = nächste 5 Fixkosten, last = letzte 8 Ausgaben). Nur bei Änderung (Hash in localStorage `livre-wid`). Der Abgleich überspringt `wid` beim Holen. Nicht im Beispielmodus.
+- `widgets/livre-widget.js` (Anleitung SETUP.md, Abschnitt Widgets) für die iOS-App Scriptable: Anmeldung im Skript, Refresh-Token im Schlüsselbund unter `armoire-konto.*` (gemeinsam mit dem Lune-Widget), liest nur `k=eq.wid`. Parameter ausgaben (Standard), frei, buchungen; klein/mittel/groß plus Sperrbildschirm. Ohne Eintrag: Hinweis, Livre einmal angemeldet zu öffnen. Auf dem echten iPhone nicht getestet.

@@ -406,7 +406,7 @@ async function cSync(){
   const uid=CL.uid,still=()=>{if(CL.uid!==uid)throw 'stop'};CL.busy=1;CL.err='';acctR();let ch=false;
   try{const first=!M.cur,from=M.cur?new Date(Date.parse(M.cur)-60000).toISOString():'1970-01-01T00:00:00Z';let max=M.cur||'';
     for(let pg=0;;pg++){const{data,error}=await sb.from('fixum_records').select('k,data,deleted,updated_at').gt('updated_at',from).order('updated_at').range(pg*200,pg*200+199);if(error)throw error;still();
-      for(const r of data){const rv=r.deleted?null:r.data,lv=keysOf()[r.k],rh=hsh(rv),lh=hsh(lv),mine=lv!==undefined&&M.h[r.k]!==lh;
+      for(const r of data){if(r.k==='wid'){if(r.updated_at>max)max=r.updated_at;continue}const rv=r.deleted?null:r.data,lv=keysOf()[r.k],rh=hsh(rv),lh=hsh(lv),mine=lv!==undefined&&M.h[r.k]!==lh;
         if(rh!==lh){if(r.k.startsWith('m/')&&mine&&rv){const x=merge(rv,lv);if(hsh(x)!==lh)ch=true;setK(r.k,x)}
           else if(first||M.h[r.k]===undefined||!((M.mt[r.k]||0)>Date.parse(r.updated_at))){setK(r.k,rv);delete M.mt[r.k];ch=true}
         }else delete M.mt[r.k];
@@ -419,7 +419,21 @@ async function cSync(){
     M.cur=max||new Date().toISOString();M.uid=uid;await keep();await keepM();CL.ok=1;CL.msg='Abgeglichen um '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})
   }catch(e){if(e!=='stop'){console.warn(e);CL.ok=0;CL.msg='';CL.err=/fixum_records|schema cache/i.test(e?.message||'')?'Livre ist in der Datenbank noch nicht eingerichtet. Deine Daten bleiben auf dem Gerät.':'Der Abgleich hat nicht geklappt. Deine Daten bleiben auf dem Gerät und werden später abgeglichen.'}}
   CL.busy=0;if(ch&&!DEMO){show();$('app').contains(document.activeElement)&&/INPUT|SELECT/.test(document.activeElement.tagName)?acctR():render()}else acctR();
-  if(CL.again){CL.again=0;setTimeout(cSync,300)}else if(CL.ok){autoP();kalPull();bkAuto()}}
+  if(CL.again){CL.again=0;setTimeout(cSync,300)}else if(CL.ok){autoP();kalPull();bkAuto();widPush()}}
+/* ===== Für die Widgets (Scriptable): kurze Zusammenfassung als eigener Eintrag "wid" in fixum_records ===== */
+const wdk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function widSum(){if(DEMO||!has()||!TX.length)return null;const fx=new Set(FIX.flatMap(f=>f.l)),z=ym(NOW),td=NOW.getDate(),r2=n=>Math.round(n*100)/100;
+  const main=[...INC].sort((a,b)=>b.a-a.a)[0],end=main?main.next:addM(NOW,1,1),due=FIX.filter(f=>f.next<end||(+f.next===+end&&!main)),res=sum(due,f=>f.a),ter=sum(evs(von0(),end),v=>v.a||0);
+  const out=m=>-sum(TX.filter(t=>t.a<0&&!fx.has(t)&&ym(t.d)===m&&(m!==z-1||t.d.getDate()<=td)),t=>t.a);
+  const mon=TX.filter(t=>ym(t.d)===z),pm=new Date(mD(z-1).getFullYear(),mD(z-1).getMonth()+1,0).getDate();
+  return{v:1,upto:wdk(TX.at(-1).d),bal:BAL===null?null:r2(BAL),free:BAL===null?null:r2(BAL-res-ter),until:wdk(end),pay:main?1:0,
+    mon:wdk(NOW).slice(0,7),out:r2(out(z)),vor:r2(out(z-1)),vorAll:r2(-sum(TX.filter(t=>t.a<0&&!fx.has(t)&&ym(t.d)===z-1),t=>t.a)),pdays:pm,
+    all:r2(-sum(mon.filter(t=>t.a<0),t=>t.a)),inc:r2(sum(mon.filter(t=>t.a>0),t=>t.a)),
+    top:group(mon.filter(t=>t.a<0&&!fx.has(t)),catOf,t=>-t.a).slice(0,5).map(([n,v])=>({n,v:r2(v)})),
+    fix:FIX.filter(f=>f.next>=NOW).slice(0,5).map(f=>({n:String(f.n).slice(0,40),a:r2(f.a),d:wdk(f.next)})),
+    last:TX.filter(t=>t.a<0).slice(-8).reverse().map(t=>({n:String(t.n).slice(0,40),a:r2(-t.a),d:wdk(t.d),c:catOf(t)}))}}
+async function widPush(){if(!sb||!CL.uid)return;const w=widSum();if(!w)return;const h=hsh(w)+'|'+CL.uid;if(localStorage.getItem('livre-wid')===h)return;
+  try{const{error}=await sb.from('fixum_records').upsert({k:'wid',data:Object.assign({at:new Date().toISOString()},w),deleted:false},{onConflict:'user_id,k'});if(!error)localStorage.setItem('livre-wid',h)}catch(e){}}
 const AE=m=>/invalid login/i.test(m)?'E-Mail oder Passwort stimmt nicht.':/not confirmed/i.test(m)?'Bitte bestätige zuerst deine E-Mail über den Link in der Mail. Schau auch im Spam-Ordner nach.':/already registered/i.test(m)?'Für diese E-Mail gibt es schon ein Konto, vielleicht aus armoire, Lumi oder dem Kalender. Melde dich einfach an.':/at least|weak/i.test(m)?'Das Passwort ist zu kurz oder zu einfach.':/rate limit|too many/i.test(m)?'Zu viele Versuche. Bitte warte kurz.':/fetch|network/i.test(m)?'Keine Verbindung. Bitte prüfe dein Internet.':'Das hat nicht geklappt: '+m;
 const err=t=>{CL.busy=0;CL.err=t;CL.msg='';acctR()},home=()=>location.origin+location.pathname,cred=()=>[CL.email=$('em').value.trim(),$('pw').value];
 async function login(){if(CL.busy)return;const[email,password]=cred();if(!email||!password)return err('Bitte trag E-Mail und Passwort ein.');CL.busy=1;CL.err=CL.msg='';acctR();const{error}=await sb.auth.signInWithPassword({email,password});CL.busy=0;error?err(AE(error.message)):acctR()}
