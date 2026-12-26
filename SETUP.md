@@ -19,3 +19,28 @@
    d. In Livre: Konto › Einrichten › Schlüsseldatei wählen, dann die Bank auswählen und bestätigen.
 
 Bankdateien (CSV, PDF) nie in dieses Projekt hochladen, es ist öffentlich.
+
+## Widgets für den Home-Bildschirm (Scriptable)
+
+Livre selbst kann als Web-App kein Widget anlegen. Die kostenlose App Scriptable kann es. Die Zahlen rechnet Livre: Nach jedem Abgleich legt die App eine kurze Zusammenfassung in deinem Konto ab (Ausgaben dieses Monats, was bis zum Gehalt frei ist, die nächsten Fixkosten, die letzten Ausgaben). Öffne Livre also ab und zu, dann bleibt das Widget aktuell.
+
+1. Lade im App Store die kostenlose App **Scriptable** (von Simon Støvring).
+2. Öffne in Safari diese Adresse und warte, bis der Text erscheint:
+   https://raw.githubusercontent.com/livre-app/livre-app.github.io/main/widgets/livre-widget.js
+3. Tippe lange in den Text, dann auf **Alles auswählen** und auf **Kopieren**.
+4. Öffne **Scriptable**. Tippe oben rechts auf **+**.
+5. Tippe in das leere Feld und dann auf **Einsetzen**.
+6. Tippe oben auf den Namen „Untitled Script" und nenne das Skript **Livre**. Tippe auf **Fertig**.
+7. Tippe in der Liste auf **Livre**. Es fragt nach E-Mail und Passwort: dasselbe Konto wie in armoire, Lumi, Lune und Livre. Das Passwort wird nicht gespeichert, nur ein Anmelde-Schlüssel im Schlüsselbund. Hast du schon das andere Widget angemeldet, entfällt dieser Schritt.
+8. Danach kannst du eine Vorschau ansehen. Tippe auf **Fertig**.
+9. Geh auf den Home-Bildschirm. Tippe lange auf eine freie Stelle, dann oben links auf **+** (bzw. **Bearbeiten › Widget hinzufügen**).
+10. Suche **Scriptable**, wähle eine Größe (klein, mittel, groß) und tippe auf **Widget hinzufügen**.
+11. Tippe auf das neue Widget (noch im Bearbeiten-Modus). Bei **Script** wählst du **Livre**.
+12. Bei **Parameter** schreibst du, was es zeigen soll: **ausgaben** (Ausgaben diesen Monat ohne Fixkosten, Vergleich mit dem Vormonat, wofür), **frei** (was bis zum Gehalt noch frei ist und was als Nächstes abgebucht wird), **buchungen** (die letzten Ausgaben). Leer lassen ist auch okay (dann zeigt es „ausgaben“).
+13. Tippe daneben. Fertig. Mehrere Widgets mit verschiedenen Parametern gehen auch.
+
+Für den Sperrbildschirm: Sperrbildschirm lange drücken › **Anpassen** › **Sperrbildschirm** › Feld unter der Uhr antippen › **Scriptable** › Widget wählen, dann antippen und wie oben **Livre** wählen.
+
+Abmelden: In Scriptable auf **Livre** tippen › **Abmelden**.
+
+Tippen auf das Widget öffnet Livre.

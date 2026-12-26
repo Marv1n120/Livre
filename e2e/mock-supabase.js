@@ -22,7 +22,7 @@
           gt(c, v) { st.gt = v; return o; }, order() { return o; }, range(a, b) { st.a = a; st.b = b; return o; },
           eq(c, v) { st.eq[c] = v; return o; }, limit(n) { st.b = n - 1; return o; },
           then(res, rej) { return call('select', { uid: q.uid(), ...st }).then(res, rej); } }; return o; },
-        upsert(rows) { return { select() { return { then(res, rej) { return call('upsert', { uid: q.uid(), rows }).then(res, rej); } }; } }; }
+        upsert(rows) { const go = { then(res, rej) { return call('upsert', { uid: q.uid(), rows: [].concat(rows) }).then(res, rej); } }; return { select() { return go; }, then: go.then }; }
       };
     }
     const rpc = (name, args) => call('rpc', { uid: sess && sess.user.id, name, args });

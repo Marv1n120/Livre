@@ -27,7 +27,7 @@ const fix=async p=>{await tab(p,'fix');return p.$$eval('.li b',x=>x.map(y=>y.tex
   await login(a,'l@x.de','passwort2');await tab(a,'start');ok('anderes Konto sieht nichts',/Noch keine/.test(await a.innerText('#app')));
   await load(a,file([1,2,3]));await wait(1500);await tab(a,'konto');await a.click('[data-a=outask]');await a.click('[data-a=out]:not([data-v])');await wait(300);
   await login(a,'m@x.de','passwort1');await wait(500);ok('Kontowechsel: Daten nicht vermischt',(await fix(a)).includes('Garage')&&count()===22);
-  await tab(a,'konto');await a.click('[data-a=delask]');await a.click('[data-a=del]');await wait(1700);ok('Löschen in der Cloud',count()===0&&db.rows.filter(x=>x.u==='u2'&&!x.deleted).length>0);
+  await tab(a,'konto');await a.click('[data-a=delask]');await a.click('[data-a=del]');await wait(1700);ok('Zusammenfassung für Widgets gelöscht',(x=>x&&x.deleted&&!x.data)(db.rows.find(x=>x.u==='u1'&&x.k==='wid')));ok('Löschen in der Cloud',count()===0&&db.rows.filter(x=>x.u==='u2'&&!x.deleted).length>0);
   await tab(c,'konto');await c.click('[data-a=sync]');await wait(500);await tab(c,'start');ok('Löschen auf anderem Gerät',/Noch keine/.test(await c.innerText('#app')));
   await tab(c,'konto');await c.click('[data-v=legal]');ok('Datenschutz',/Frankfurt/.test(await c.innerText('#app')));
   for(const w of[320,390,900])for(const x of['start','fix','tx','konto']){await c.setViewportSize({width:w,height:800});await tab(c,x);if(await c.evaluate(()=>document.documentElement.scrollWidth>innerWidth))ok('Breite '+w+x,false)}
